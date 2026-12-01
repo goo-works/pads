@@ -5,8 +5,8 @@ import { useUser } from '@/context/UserContext/UserContext'
 import PageHeader from '@/components/PageHeader/PageHeader'
 import HeaderBg from '@/components/HeaderBg/HeaderBg'
 import Button from '@/components/Button/Button'
-import ListItemCard from '@/components/ListItemCard/ListItemCard' // 💡 共通カードを使用
-import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper' // 💡 共通ラッパーを使用
+import ListItemCard from '@/components/ListItemCard/ListItemCard' 
+import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper'
 import styles from '@/screens/CreateMessage/CreateMessage.module.css'
 import type { User } from '@/types/user'
 import { DummyFollowingUsers, DummyFollowersUsers } from '@/utils/dummyData/dummyData'

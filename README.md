@@ -1,7 +1,7 @@
 # PADS
 「最高のプレイを、もっと手軽に共有し発見する」ゲーム特化型のショート動画共有SNSです。
 
-**公開URL（Vercel）**: `https://pads.vercel.app/`
+**公開URL（Vercel）**: `https://pads-game.vercel.app/`
 **技術ブログ**: `https://goo-works.vercel.app/works/88tc-7593unc`
 
 ---
