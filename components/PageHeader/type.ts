@@ -1,0 +1,1 @@
+export type HeaderVariant = 'post' | 'message' | 'notice' | 'user'

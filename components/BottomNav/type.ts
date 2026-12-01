@@ -1,0 +1,1 @@
+export type NavVariant = 'home' | 'post' | 'message' | 'notice' | 'user'

@@ -1,0 +1,17 @@
+.cardWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-03);
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 16px 0 104px;
+  flex: 1;
+  min-height: 0;
+  flex-shrink: 0;
+
+}
+
+.cardWrapper > * {
+  flex-shrink: 0;
+}

@@ -1,0 +1,12 @@
+.followButton {
+  background: transparent;
+  width: 88px;
+  height: 34px;
+  padding: 0 20px;
+  font-size: var(--fs-06);
+  color: var(--color-bg-accent);
+  font-weight: 700;
+  border: 1px solid var(--color-bg-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}

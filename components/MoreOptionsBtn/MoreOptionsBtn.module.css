@@ -1,0 +1,46 @@
+.moreOptionsBtnWrapper {
+  position: relative;
+  z-index: 12000;
+}
+
+.moreOptionsBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  width: 24px;
+}
+
+.popupMenu {
+  position: absolute;
+  right: 40px;
+  top: -80px;
+  z-index: 40;
+  width: 112px;
+  background-color: var(--color-bg-dark);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+
+.menuButton {
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: var(--fs-07);
+  font-weight: 500;
+  line-height: var(--lh-140);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  background: none;
+  border: none;
+}
+
+.menuButton:hover {
+  background: var(--color-bg-primary);
+}

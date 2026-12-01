@@ -1,0 +1,15 @@
+.absoluteBanner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: var(--fs-07);
+  font-weight: 500;
+  background-color: var(--color-bg-red);
+  color: var(--color-text-dark);
+}

@@ -1,0 +1,154 @@
+.listContainer {
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 10px 0 104px;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+.itemWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-02);
+  width: 100%;
+}
+
+.avatarWrap {
+  position: relative;
+}
+
+.avatarWrap .iconBadge {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  background: var(--color-bg-dark);
+  color: var(--color-bg-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.avatarWrap .iconBadge svg {
+  max-height: 10px;
+}
+
+
+.textContent {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--color-border-medium);
+  padding: var(--gap-03) 0;
+}
+
+.subText {
+  font-size: var(--fs-07);
+  color: var(--color-text-muted);
+  margin: 4px 0 0;
+  line-height: var(--lh-140);
+}
+
+.textContent .left {
+  width: 80%;
+}
+
+.textContent .right {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: var(--gap-02);
+  width: 20%;
+}
+
+/* ユーザーネーム（指定の --fs-07 に統一） */
+.textContent .left .userName {
+  display: inline-block;
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+  margin-bottom: 4px;
+}
+
+/* 本文テキスト（--fs-07） */
+.textContent .left .text {
+  font-size: var(--fs-07);
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: var(--lh-140);
+}
+
+/* 日付（--fs-07） */
+.textContent .right .date {
+  font-size: var(--fs-07);
+  color: var(--color-text-muted);
+}
+
+/* 未読バッジ（batch） */
+.textContent .right .batch {
+  background: var(--color-bg-accent);
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: var(--EN);
+  font-size: var(--fs-06);
+  color: var(--color-text-white);
+  border-radius: 999px;
+}
+
+/* --- 追加：インスタ風フォローボタンのスタイル --- */
+.followAction {
+  display: flex;
+  align-items: center;
+  margin-left: 12px;
+}
+
+.followBtn {
+  min-width: 88px;
+  height: 32px;
+  padding: 0 10px;
+  font-size: var(--fs-06);
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.followMode {
+  background: var(--color-bg-accent, #0070f3);
+  color: #fff;
+}
+
+.followingMode {
+  background: var(--color-bg-form);
+  color: var(--color-text-dark);
+}
+
+.followMode:hover {
+  opacity: 0.9;
+}
+
+/* すでにフォロー中の時（落ち着いたグレー背景 ＋ 白文字など） */
+.followingMode {
+  background: var(--color-bg-secondary, #222);
+  border: 1px solid var(--color-border-medium, #444);
+  color: var(--color-text-white, #fff);
+}
+
+.followingMode:hover {
+  background: rgba(255, 255, 255, 0.05);
+}

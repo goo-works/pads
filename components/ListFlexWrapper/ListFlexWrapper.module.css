@@ -1,0 +1,8 @@
+.listContainer {
+  display: flex;
+  flex-direction: column;
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 16px 0 104px;
+}

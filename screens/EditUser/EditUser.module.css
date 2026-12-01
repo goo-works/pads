@@ -1,0 +1,334 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  position: relative;
+  background: var(--color-bg-dark);
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+}
+
+.coverEditTrigger {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: hsla(0, 0%, 0%, 0.5);
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coverEditTrigger:hover {
+  background: hsla(0, 0%, 0%, 0.1);
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.coverText {
+  padding: 10px 20px;
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+  border: 1px dashed var(--color-border-white);
+}
+
+.coverEditInput {
+  display: none;
+}
+
+.profile {
+  padding: 0 16px;
+}
+
+.profileTop {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 24px;
+}
+
+.avatar {
+  background: var(--color-bg-dark);
+  width: 72px;
+  height: 72px;
+  border: 5px solid var(--color-border-dark);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: -54px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileInfo .name {
+  font-size: var(--fs-10);
+  margin-bottom: 10px;
+  color: var(--color-text-white);
+  font-weight: 700;
+  letter-spacing: var(--ls-04);
+}
+
+.username {
+  font-size: var(--fs-07);
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  letter-spacing: var(--ls-06);
+}
+
+.bio {
+  font-size: var(--fs-07);
+  margin: 10px 0;
+  color: var(--color-text-white);
+  line-height: var(--lh-180);
+}
+
+.profileActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.followButton {
+  background: transparent;
+  height: 34px;
+  padding: 0 20px;
+  font-size: var(--fs-07);
+  color: var(--color-bg-accent);
+  font-weight: 700;
+  border: 1px solid var(--color-bg-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.messageButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-white);
+  font-size: var(--fs-07);
+  cursor: pointer;
+}
+
+.messageButton svg {
+  width: 18px;
+}
+
+.stats {
+  display: flex;
+  gap: var(--gap-04);
+  margin: 14px 0;
+}
+
+.stats div {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+}
+
+.stats strong {
+  font-family: var(--EN);
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
+.stats span {
+  color: var(--color-text-white);
+  font-size: var(--fs-06);
+}
+
+.clipCard {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 148 / 120;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-bg-dark);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clipList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-02);
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: 430px;
+  padding: 16px 0 104px;
+}
+
+.clipCard {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  overflow: hidden;
+}
+
+.clipCard .avatarWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-02);
+}
+
+.clipCard .avatarWrap span {
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
+.clipCard .avatar {
+  margin-top: 0;
+  border: none;
+  width: 24px;
+  height: 24px;
+}
+
+.clipInfo p {
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
+
+.videoSection {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* アバターと背景を均等に綺麗に見せるため1fr 1frに調整 */
+  gap: 8px;
+  height: 80px;
+}
+
+.videoSelect,
+.videoThumbnail {
+  border: 1px solid var(--color-border-medium);
+  border-radius: 5px;
+  background: var(--color-bg-secondary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 12px;
+  color: var(--color-text-muted);
+  text-align: left;
+  cursor: pointer;
+  font-size: var(--fs-07);
+  overflow: hidden;
+}
+
+.fileLabel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--gap-01);
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fileLabel span {
+  color: var(--color-text-muted);
+  font-size: var(--fs-06);
+  line-height: var(--lh-140);
+}
+
+.fileSend {
+  display: none;  
+}
+
+.flex {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-02);
+  margin-top: 24px;
+}
+
+.buttonWrapper {
+  display: flex;
+  justify-content: center;
+  gap: var(--gap-02);
+  margin-top: 24px;
+}
+
+.avatarWrapper {
+  position: relative;
+}
+
+.avatarEditTrigger {
+  position: absolute;
+  bottom: 0px;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9999px;
+  background: var(--color-bg-secondary);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid var(--color-border-medium);
+  cursor: pointer;
+}
+
+.avatarEditTrigger:hover {
+  background-color: #334155;
+}
+
+.avatarEditIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+}
+
+.avatarEditIcon svg {
+  width: 100%;
+  height: auto;
+}
+
+.avatarEditInput {
+  display: none;
+}

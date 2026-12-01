@@ -1,0 +1,7 @@
+.searchFormWrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-02);
+  width: 100%;
+  margin-bottom: 16px;
+}

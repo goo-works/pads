@@ -1,0 +1,212 @@
+.videoCardContainer {
+  width: 100%;
+  background: var(--color-bg-secondary);
+  border-radius: var(--border-radius-02);
+  overflow: hidden;
+  color: var(--color-text-white);
+  border: 1px solid var(--color-border-medium);
+  flex-shrink: 0;
+}
+
+.thumbnailBox {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.thumbnailImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+}
+
+.timeBadge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.75);
+  padding: 4px 8px;
+  border-radius: var(--border-radius-01);
+  font-size: var(--fs-07);
+  font-weight: 500;
+  letter-spacing: var(--ls-04);
+}
+
+.cardBody {
+  padding: 16px;
+  width: 100%;
+}
+
+.userSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.userMain {
+  display: flex;
+  gap: var(--gap-02);
+  width: stretch;
+}
+
+.avatarCircle {
+  width: 44px;
+  height: 44px;
+  background: var(--color-bg-white);
+  border-radius: 999px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.avatarCircle img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.textGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-01);
+  width: calc(100% - 44px);
+}
+
+.userName {
+  font-size: var(--fs-07);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.postText {
+  margin: 0;
+  font-size: var(--fs-07);
+  color: var(--color-text-muted);
+  line-height: var(--lh-140);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap; 
+}
+
+.postText.isView {
+  white-space: initial;
+  overflow: inherit;
+  word-break: break-all;
+}
+
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  font-size: var(--fs-07);
+  font-weight: 500;
+  color: var(--color-bg-accent);
+  margin: 5px 10px;
+  cursor: pointer;
+}
+
+.more::after {
+  content: "";
+  display: inline-block;
+  border: 1px solid var(--color-bg-accent);
+  border-left: none;
+  border-bottom: none;
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+}
+
+.moreOptionsBtnWrapper {
+  position: relative;
+}
+
+.moreOptionsBtn {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  width: 24px;
+}
+
+.actionBar {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 14px;
+}
+
+.actionWrapper {
+  display: flex;
+  gap: var(--gap-01);
+}
+
+.actionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: var(--fs-07);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.actionItem:hover {
+  color: var(--color-text-white);
+}
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.popupMenu {
+  position: absolute;
+  right: 0;
+  top: -80px;
+  z-index: 40;
+  width: 112px;
+  background-color: var(--color-bg-dark);
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  overflow: hidden;
+}
+
+.menuButton {
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: var(--fs-07);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  background: none;
+  border: none;
+}
+
+.primaryButton {
+  color: #e4e4e7;
+}
+
+.dangerButton {
+  color: var(--impact);
+}
+
+.menuButton:hover {
+  background-color: var(--popup-active);
+}
+
+.borderBottom {
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}

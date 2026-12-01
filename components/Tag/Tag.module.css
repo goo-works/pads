@@ -1,0 +1,23 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-01);
+  background: var(--color-bg-dark);
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: var(--fs-07);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border-medium);
+  gap: 2px;
+}
+
+.tag .sharp {
+  font-family: var(--EN);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: var(--color-bg-accent);
+  border-radius: 999px;
+}

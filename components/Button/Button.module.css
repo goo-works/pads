@@ -1,0 +1,48 @@
+.button {
+  display: inline-block;
+  width: 240px;
+  height: 44px;
+  border-radius: 999px;
+  outline: none;
+  border: none;
+  background: var(--color-bg-accent);
+  color: var(--color-text-white);
+  font-size: var(--fs-09);
+  font-weight: 700;
+  letter-spacing: var(--ls-06);
+  cursor: pointer;
+  align-self: center;
+  transition: transform 0.1s;
+}
+
+.button:hover {
+  transform: scale(1.05);
+  transition: transform 0.2s;
+}
+
+.login {
+  background: transparent;
+  border: 1px solid var(--color-bg-accent);
+  color: var(--color-text-blue);
+}
+
+.guest {
+  background: transparent;
+  border: 1px solid var(--color-border-white);
+  color: var(--color-text-white);
+}
+
+.googleSignup {
+  background: var(--color-bg-white);
+  color: var(--color-text-dark);
+}
+
+.emailSignup {
+  background: var(--color-bg-accent);
+  color: var(--color-text-white);
+}
+
+.cancel {
+  background: var(--color-bg-form);
+  color: var(--color-text-dark);
+}

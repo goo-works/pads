@@ -1,26 +1,219 @@
-@import "tailwindcss";
+html{line-height:1.15;-webkit-text-size-adjust:100%}body{margin:0}main{display:block}h1{font-size:2em;margin:0.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent}abbr[title]{border-bottom:none;text-decoration:underline;text-decoration:underline dotted}b,strong{font-weight:bolder}code,kbd,samp{font-family:monospace,monospace;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-0.25em}sup{top:-0.5em}img{border-style:none}button,input,optgroup,select,textarea{font-family:inherit;font-size:100%;line-height:1.15;margin:0}button,input{overflow:visible}button,select{text-transform:none}button,[type="button"],[type="reset"],[type="submit"]{-webkit-appearance:button}button::-moz-focus-inner,[type="button"]::-moz-focus-inner,[type="reset"]::-moz-focus-inner,[type="submit"]::-moz-focus-inner{border-style:none;padding:0}button:-moz-focusring,[type="button"]:-moz-focusring,[type="reset"]:-moz-focusring,[type="submit"]:-moz-focusring{outline:1px dotted ButtonText}fieldset{padding:0.35em 0.75em 0.625em}legend{box-sizing:border-box;color:inherit;display:table;max-width:100%;padding:0;white-space:normal}progress{vertical-align:baseline}textarea{overflow:auto}[type="checkbox"],[type="radio"]{box-sizing:border-box;padding:0}[type="number"]::-webkit-inner-spin-button,[type="number"]::-webkit-outer-spin-button{height:auto}[type="search"]{-webkit-appearance:textfield;outline-offset:-2px}[type="search"]::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}details{display:block}summary{display:list-item}template{display:none}[hidden]{display:none}
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  font-family: "Noto Sans JP", "Iosevka Charon Mono",sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #03080d;
+}
+
+body h1,
+body h2,
+body h3,
+body p,
+body span,
+body li,
+body button,
+body select {
+  user-select: none;
+}
+
+:root {
+  /* ==========================================================================
+     1列目: Background Colors (背景色)
+     ========================================================================== */
+  --color-bg-primary: #0D1B2C;       /* 1個目: メインとなる深いネイビー（プライマリー） */
+  --color-bg-accent: #0683C6;        /* 2個目: 鮮やかなブルー（アクセント） */
+  --color-bg-secondary: #14263C;     /* 3個目: ややマイルドなネイビー（セカンダリー） */
+  --color-bg-dark: #0C2033;          /* 4個目: 最も暗いネイビー */
+  --color-bg-form: #C4D9E4;          /* 5個目: ホワイト */
+  --color-bg-white: #fff;          /* 5個目: ホワイト */
+  --color-bg-red: #BF4D4D;          /* 5個目: ホワイト */
+
+  /* ==========================================================================
+     2列目: Text Colors (文字色)
+     ========================================================================== */
+  --color-text-dark: #0b1d33;       /* 1個目: 白（暗い背景用、または未設定枠） */
+  --color-text-white: #ffffff;       /* 2個目: 白（暗い背景用、または未設定枠） */
+  --color-text-muted: #a0aec0;       /* 3個目: グレー（補足テキスト・無効化用） */
+  --color-text-red: #BF4D4D;       /* 4個目: 赤（注意用） */
+  --color-text-blue: #0683C6;       /* 5個目: 白（暗い背景用、または未設定枠） */
+
+  /* ==========================================================================
+     3列目: Border Colors (ボーダー色)
+     ========================================================================== */
+  --color-border-white: #fff;      /* 1個目: 白ーの境界線 */
+  --color-border-dark: #0b1d33;    /* 2個目: 濃いネイビーの境界線 */
+  --color-border-medium: #2d3748;  /* 3個目: 少し明るめのネイビー・グレーの境界線 */
+  --color-border-light: #14263C;  /* 4個目: 少し明るめのネイビー・グレーの境界線 */
+  --color-border-blue: #0683C6;  /* 5個目: 青 */
+
+  --opacity-high: 0.7;
+  --opacity-mid: 0.4;
+  --opacity-low: 0.2;
+  --opacity-dot: 0.3;
+
+  --border-radius-01: 2px;
+  --border-radius-02: 10px;
+
+  --transition-wave-before: all 0.9s;
+  --transition-wave-after: all 1s;
+
+  --contentWidth: 380px;
+
+  --font-smoothing: antialiased;
+  --font-feature-palt: "palt";
+
+  --gap-01: 5px;
+  --gap-02: 10px;
+  --gap-03: 15px;
+  --gap-04: 20px;
+
+  --fs-04: 0.4rem;
+  --fs-06: 0.6rem;
+  --fs-07: 0.7rem;
+  --fs-08: 0.8rem;
+  --fs-09: 0.85rem;
+  --fs-10: 1.0rem;
+  --fs-12: 1.2rem;
+  --fs-14: 1.4rem;
+  --fs-16: 1.6rem;
+  --fs-18: 1.8rem;
+  --fs-20: 2.0rem;
+  --fs-22: 2.2rem;
+  --fs-24: 2.4rem;
+  --fs-26: 2.6rem;
+  --fs-28: 2.8rem;
+  --fs-30: 3.0rem;
+  --fs-32: 3.2rem;
+  --fs-34: 3.4rem;
+  --fs-36: 3.6rem;
+  --fs-38: 3.8rem;
+  --fs-40: 4.0rem;
+
+  --fs-btn-small: var(--fs-04);
+  --fs-btn-num: var(--fs-06);
+  --fs-tab: 0.8125rem;
+
+  --lh-100: 100%;
+  --lh-120: 120%;
+  --lh-140: 140%;
+  --lh-160: 160%;
+  --lh-180: 180%;
+  --lh-200: 200%;
+  --lh-220: 220%;
+
+  --ls-01: 0.01em;
+  --ls-02: 0.02em;
+  --ls-04: 0.04em;
+  --ls-06: 0.06em;
+  --ls-08: 0.08em;
+  --ls-10: 0.10em;
+  --ls-12: 0.12em;
+  --ls-14: 0.14em;
+  --ls-16: 0.16em;
+  --ls-18: 0.18em;
+  --ls-20: 0.20em;
+  --GAME-EN: "Iosevka Charon Mono",sans-serif;
+  --EN: "Inter",sans-serif;
+}
+
+/* ==========================================================================
+   追加：全体レイアウト・調整
+   ========================================================================== */
+.container {
+  position: relative;
+  background: var(--color-bg-primary);
+  width: var(--contentWidth);
+  height: calc(100vh - 60px);
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 15px 0;
+  min-height: 100%;
+}
+
+.inner[data-top="none"] {
+  padding-top: 0;
+}
+
+.inner[data-height="none"] {
+  min-height: auto;
+}
+
+.side {
+  padding: 0 15px;
+}
+
+.outer {
+  display: flex;
+  justify-content: center;
+}
+
+.mainContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 15px 0px;
+  position: relative;
+}
+
+.normalText {
+  font-size: var(--fs-09);
+  color: var(--color-text-white);
+  line-height: var(--lh-160);
+}
+
+.unselectable {
+  -webkit-user-select: none;
+  -moz-user-select: none;   
+  -ms-user-select: none;    
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.dummy-img {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  max-width: 240px;
+}
+
+.dummy-img img {
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  background: hsla(0, 0%, 0%, 0.4);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 11000;
+  padding: 20px;
 }

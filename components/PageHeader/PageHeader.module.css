@@ -1,0 +1,54 @@
+
+.header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--color-text-white);
+  font-size: var(--fs-12);
+  font-weight: 700;
+}
+
+.headerAction {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-white);
+  font-size: var(--fs-12);
+  cursor: pointer;
+}
+
+.header .iconButton {
+  background: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+}
+
+.postButton {
+  justify-self: end;
+  min-width: 52px;
+  height: 32px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-bg-accent);
+  color: var(--color-text-white);
+  font-size: var(--fs-09);
+  font-weight: 700;
+  cursor: pointer;
+}
+

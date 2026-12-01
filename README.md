@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PADS
+「最高のプレイを、もっと手軽に共有し発見する」ゲーム特化型のショート動画共有SNSです。
 
-## Getting Started
+**公開URL（Vercel）**: `https://pads.vercel.app/`
+**技術ブログ**: `https://goo-works.vercel.app/works/88tc-7593unc`
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 開発背景・解決したい課題
+既存のSNSではゲームのクリップのみを載せるSNSはありませんでした。ゲーム好きな人の場合、ゲーム以外の情報がノイズになりやすく、ゲームを楽しみたい人に特化したSNSを作りたいと思ったのがきっかけです。また、Instagramのリールのような直感的な縦型スワイプ操作でサクサクと動画を視聴でき、ゲームタイトルやタグでゲーマー同士が繋がりやすい専用SNSを目標に開発しました。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 担当範囲
+**個人開発（企画・デザイン・実装・デプロイまで全工程を担当）**
+* **企画・設計**: 課題定義、ペルソナ設定、画面遷移図の作成
+* **デザイン**: UI/UXデザイン、ロゴ制作、カラー選定
+* **フロントエンド**: Next.js / React / TypeScript によるコンポーネント設計・実装、UIアニメーション
+* **バックエンド・インフラ**: Cloud Storage for Firebase の設定、データ管理、Vercelへのデプロイ
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 設計・実装でこだわったポイント（技術的工夫）
 
-To learn more about Next.js, take a look at the following resources:
+### 1. 視聴体験（UX）を止めないUI設計と画面遷移の使い分け
+既存のSNS（Instagram、Discordなど）のUIを分析し、ユーザーがストレスなく操作できる画面構成を追求しました。
+* **ボトムシートUIの採用**: コメント欄やシェア機能は別ページへ遷移させるのではなく、画面下から競り上がる「ボトムシート（モーダル）」を採用しました。動画を再生したままシームレスに反応できるため、視聴の流れを止めません。
+* **ゲーマー特化のプロフィール設計**: 自己紹介文の直下に、よく遊ぶゲームやプレイスタイルを最大5個までタグとして表示できるUIを配置し、どんなゲーマーか一目でわかるようにしました。
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. フロントエンドでの最適な画像処理と状態管理
+* **プレビューと永続化の使い分け**: プロフィール編集画面では、画像選択直後に `URL.createObjectURL` を用いて即座に画面へプレビューを反映し、操作のレスポンスを高めました。保存時には `FileReader API` でBase64文字列へ変換して保持することで、リロード後もデータが消えない仕組みにしています。
+* **コンポーネント指向の設計**: 動画フィード、ボトムシート、タグバッジなど各UIパーツを細かくコンポーネントとして分割し、保守性と再利用性を高めました。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 使用技術（技術スタック）
+* **フロントエンド**: Next.js / React / TypeScript
+* **スタイリング**: HTML5 / CSS3
+* **バックエンド・ストレージ**: Firebase (Cloud Storage for Firebase)
+* **インフラ・デプロイ**: Vercel / GitHub
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 主な機能
+* **縦型スワイプによる動画フィード**: 1画面に1つのクリップを大きく表示し、「おすすめ」「フォロー中」「トレンド」を切り替えながらストレスなく連続視聴が可能
+* **ゲームタイトル・カテゴリー別検索**: ゲームタイトル、プレイスタイル（スキル系・面白系・バグ系など）、ハッシュタグから見たい動画を素早く絞り込み
+* **コメント機能（ボトムシートUI）**: 動画の再生を止めずにその場でコメントの閲覧・投稿が可能
+* **プロフィール編集機能**: カバー画像・アバター画像の即時プレビュー＆更新、プレイスタイルタグ（最大5個）の設定
+* **メディアストレージ連携（Firebase Storage）**: 動画やプロフィール画像の効率的な管理・配信
+
+---
+
+## 今後の課題とアップデート予定
+* **クラウド破産（従量課金リスク）を防ぐコスト最適化**: 動画・画像配信に伴う通信量やAPIリクエストの増大に備え、キャッシュ戦略の強化やアップロード容量・再生数の制限設計の導入
+* **認証・データベースの拡張**: Firebase Authentication や Firestore と連携したリアルタイムな「いいね」「フォロー」機能の実装

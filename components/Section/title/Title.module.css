@@ -1,0 +1,15 @@
+.title {
+  font-size: var(--fs-10);
+  font-weight: 700;
+  margin: 0 0 10px;
+  color: var(--color-text-white);
+}
+
+.title span {
+  font-size: var(--fs-07);
+  font-weight: 500;
+  margin: 0 10px;
+  color: var(--color-text-white);
+}
+
+

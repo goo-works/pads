@@ -1,0 +1,381 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  padding: 40px 24px;
+  z-index: 1;
+  mix-blend-mode: overlay;
+}
+
+.dots {
+  background: var(--color-bg-white);
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  position: absolute;
+}
+
+.dotsTopLeft {
+  top: 16px;
+  left: 16px;
+}
+
+.dotsTopRight {
+  top: 16px;
+  right: 16px;
+}
+
+.dotsBottomLeft {
+  bottom: 16px;
+  left: 16px;
+}
+
+.dotsBottomRight {
+  bottom: 16px;
+  right: 16px;
+}
+
+.grid {
+  background-image: 
+  linear-gradient(0deg, var(--color-bg-white) 1px, transparent 1px),
+  linear-gradient(90deg, var(--color-bg-white) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-repeat: repeat;
+  background-position: center center; 
+  width: 100%;
+  height: 100%;
+  opacity: 30%;
+}
+
+.logoWrapper {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  z-index: 90;
+}
+
+.logoWrapper h2 {
+  color: var(--color-text-white);
+  font-size: var(--fz-08);
+  font-weight: 700;
+  letter-spacing: var(--ls-08);
+  line-height: var(--lh-180);
+  text-align: center;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.logo img {
+  width: 100%;
+  height: auto;
+}
+
+.textLogo {
+  width: 130px;
+  height: auto;
+}
+
+.textLogo img {
+  width: 100%;
+  height: auto;
+}
+
+.textLogo p {
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+  margin: 10px auto;
+  letter-spacing: var(--ls-10);
+  text-align: center;
+}
+
+.bgText {
+  position: absolute;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 60px);
+  height: calc(100% - 96px);
+  color: var(--color-text-white);
+  z-index: 90;
+}
+
+.bgText p {
+  font-size: var(--fs-06);
+  font-family: var(--GAME-EN);
+  font-weight: 400;
+  line-height: var(--lh-160);
+  margin: 0;
+}
+
+.bgText .topLeft {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-02);
+}
+
+.bgText .topLeft::before {
+  content: "";
+  background: var(--color-bg-white);
+  display: inline-block;
+  width: 1px;
+  height: 50px;
+  border-radius: 999px;
+}
+
+.bgText .topRight {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+}
+
+.bgText .topRight::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid var(--color-bg-white);
+  border-right: 0;
+}
+
+.bgText .BottomLeft {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-01);
+}
+
+.bgText .BottomLeft::after {
+  content: "";
+  background: var(--color-bg-white);
+  display: inline-block;
+  width: 32px;
+  height: 1px;
+  border-radius: 999px;
+}
+
+.bgText .BottomRight {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}
+
+.square {
+  position: absolute;
+  bottom: 50%;
+  left: calc(50%);
+  transform: translateX(-50%) rotate(45deg);
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: overlay;
+  z-index: 3;
+}
+
+.ripple1,
+.ripple2 {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90px;
+  height: 90px;
+  margin-top: -45px;
+  margin-left: -45px;
+  border: 1px solid var(--color-bg-white);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ripple1 {
+  animation: rippleAnimation 3.5s infinite ease-out;
+}
+
+.ripple2 {
+  animation: rippleAnimation 2.5s infinite ease-out;
+}
+
+@keyframes rippleAnimation {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.progress span,
+.threeLine span {
+  opacity: 0;
+  animation: fadeIn 2s infinite;
+}
+
+.progress span:nth-child(1),
+.threeLine span:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.progress span:nth-child(2),
+.threeLine span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.progress span:nth-child(3),
+.threeLine span:nth-child(3) {
+  animation-delay: 1s;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.circle {
+  position: absolute;
+  right: -20px;
+  bottom: 50%;
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--color-bg-white);
+  border-radius: 999px;
+  mix-blend-mode: overlay;
+  z-index: 3;
+  animation: floatAnimation 3s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.progress {
+  position: absolute;
+  right: 32px;
+  bottom: 35%;
+  mix-blend-mode: overlay;
+  z-index: 3;
+}
+
+.progress span {
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-right: 10px solid var(--color-bg-white);
+  border-left: 0;
+  margin-right: 10px;
+}
+
+.threeLine {
+  position: absolute;
+  left: -14px;
+  bottom: 25%;
+  display: flex;
+  flex-direction: column;
+  mix-blend-mode: overlay;
+  gap: var(--gap-02);
+}
+
+.threeLine span {
+  display: inline-block;
+  width: 64px;
+  height: 14px;
+  border: 1px solid var(--color-bg-white);
+}
+
+.horizontal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: color-dodge;
+  z-index: 2;
+  opacity: 0.6;
+} 
+
+.horizontal .track {
+  display: inline-block;
+  animation: scroll 110s linear infinite;
+  user-select: none;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.horizontal .top {
+  position: absolute;
+  top: 10%;
+  white-space: nowrap;
+}
+
+.horizontal .bottom {
+  position: absolute;
+  bottom: 10%;
+  white-space: nowrap;
+}
+
+.buttonWrapper {
+  position: absolute;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-03);
+  z-index: 90;
+}

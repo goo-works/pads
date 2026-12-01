@@ -1,0 +1,59 @@
+
+.bottomNav {
+  position: fixed;
+  left: 50%;
+  bottom: 48px;
+  transform: translate(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(var(--contentWidth) - 80px);
+  height: 44px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.05); 
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-right-color: rgba(255, 255, 255, 0.05);
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  border-radius: 999px;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  overflow: hidden;
+  z-index: 20000;
+}
+
+.bottomNav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  list-style: none;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  padding: 0;
+  margin: 0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bottomNav ul li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: calc(100% / 5);
+  height: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: transform 0.5s;
+}
+
+.bottomNav ul li.isActive {
+  background-color: rgba(255, 255, 255, 0.1); 
+}
+
+.bottomNav ul li span {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

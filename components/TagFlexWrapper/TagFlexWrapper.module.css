@@ -1,0 +1,23 @@
+.tagsContainer {
+  display: flex;
+  gap: var(--gap-01);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.addTag {
+  background: var(--color-bg-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: var(--fs-06);
+  color: var(--color-text-muted);
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  outline: none;
+  border: 1px solid var(--color-border-medium);
+  font-size: var(--fs-12);
+  font-weight: 300;
+}

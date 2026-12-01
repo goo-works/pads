@@ -1,0 +1,199 @@
+.root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  background: var(--color-bg-dark);
+  width: 100vw;
+  height: 100px;
+  margin: -32px calc(50% - 50vw) 0;
+  object-fit: cover;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.cover img {
+  width: 100%;
+  height: auto;
+}
+
+.profileTop {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 32px;
+  z-index: 2;
+}
+
+.avatar {
+  background: var(--color-bg-dark);
+  width: 72px;
+  height: 72px;
+  border: 5px solid var(--color-border-dark);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: -54px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profileInfo .name {
+  font-size: var(--fs-10);
+  margin-bottom: 10px;
+  color: var(--color-text-white);
+  font-weight: 700;
+  letter-spacing: var(--ls-04);
+}
+
+.username {
+  font-size: var(--fs-07);
+  margin: 3px 0 0;
+  color: var(--color-text-muted);
+  letter-spacing: var(--ls-06);
+}
+
+.bio {
+  font-size: var(--fs-07);
+  margin: 10px 0;
+  color: var(--color-text-white);
+  line-height: var(--lh-180);
+}
+
+.profileActions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 4px;
+}
+
+.followButton {
+  background: transparent;
+  height: 34px;
+  padding: 0 20px;
+  font-size: var(--fs-07);
+  color: var(--color-bg-accent);
+  font-weight: 700;
+  border: 1px solid var(--color-bg-accent);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.messageButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--color-border-light);
+  border-radius: 50%;
+  background: var(--color-bg-secondary);
+  color: var(--color-text-white);
+  font-size: var(--fs-07);
+  cursor: pointer;
+}
+
+.messageButton svg {
+  width: 18px;
+}
+
+.stats {
+  display: flex;
+  gap: var(--gap-04);
+  margin: 14px 0;
+}
+
+.stats div {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-01);
+}
+
+.stats strong {
+  font-family: var(--EN);
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
+.stats span {
+  color: var(--color-text-white);
+  font-size: var(--fs-06);
+}
+
+.clipCard {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+}
+
+.thumbnail {
+  position: relative;
+  aspect-ratio: 148 / 120;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-bg-dark);
+}
+
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.clipList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-02);
+  overflow-y: scroll;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  height: 430px;
+  padding: 16px 0 104px;
+}
+
+.clipCard {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 6px;
+  border: 1px solid var(--color-border-medium);
+  border-radius: 8px;
+  background: var(--color-bg-secondary);
+  overflow: hidden;
+}
+
+.clipCard .avatarWrap {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-02);
+}
+
+.clipCard .avatarWrap span {
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
+.clipCard .avatar {
+  margin-top: 0;
+  border: none;
+  width: 24px;
+  height: 24px;
+}
+
+.clipInfo p {
+  font-size: var(--fs-07);
+  color: var(--color-text-white);
+}
+
