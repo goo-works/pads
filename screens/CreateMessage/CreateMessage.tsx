@@ -133,15 +133,18 @@ export default function CreateMessage() {
                           <ListItemCard
                             mode="follow"
                             data={{
-                              id: index,
-                              userAvatar: user.avatarSrc || "",
-                              userName: user.userName,
-                              text: user.userId,
-                              createdAt: Date.now(),
+                              id: user.userId,
+                              createdAt: "",
                               unread: 0,
                               read: true,
+                              variant: "follow",
+                              sender: user,
                               isFollowing: isFollowingThisUser,
-                              onFollowToggle: () => toggleFollowUser(user.userId, currentUser?.userId || "")
+                              onFollowToggle: () => {
+                                if (currentUser?.userId) {
+                                  toggleFollowUser(user.userId, currentUser.userId);
+                                }
+                              },
                             }}
                           />
                         </div>

@@ -3,7 +3,7 @@ type UserPlan = (typeof USER_PLAN)[number]
 
 export type User  = {
   userId: string
-  displayId: string
+  displayId?: string
   userName: string
   email: string
   plan: UserPlan

@@ -35,7 +35,7 @@ const tabArray = [
 export default function Search() {
 
   const { setScreen } = useScreen()
-  const { users } = useUser()
+  const { users, currentUser, toggleFollowUser } = useUser();
   const { posts } = usePost()
   const [isActive, setIsActive] = useState<"user" | "post">('user')
   const [inputField, setInputField] = useState<string>("")
@@ -98,17 +98,30 @@ export default function Search() {
           <Tab tabArray={tabArray} isActive={isActive} setIsActive={setIsActive} />
 
           {isActive === "user" && (
-
             <ListFlexWrapper>
               {filteredUsers.map((user) => (
-                <ListItemCard 
-                key={user.userId}
-                mode='follow' 
-                data={user} />
+                <ListItemCard
+                  key={user.userId}
+                  mode="follow"
+                  data={{
+                    id: user.userId,
+                    createdAt: "",
+                    unread: 0,
+                    read: true,
+                    variant: "follow",
+                    sender: user,
+                    isFollowing: currentUser?.following.includes(user.userId) ?? false,
+                    onFollowToggle: () => {
+                      if (currentUser?.userId) {
+                        toggleFollowUser(user.userId, currentUser.userId);
+                      }
+                    },
+                  }}
+                />
               ))}
             </ListFlexWrapper>
-
           )}
+
 
           {isActive === "post" && (
 

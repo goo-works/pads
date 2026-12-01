@@ -84,7 +84,7 @@ export default function User() {
         avatarSrc: finalAvatarSrc, 
         userName:  userName,
         selfIntroduction: selfIntroduction,
-        tags: tags                 
+        tags: tags.join(" "),       
       })
     } catch (error) {
       console.error("プロフィールの更新に失敗しました", error);

@@ -17,7 +17,7 @@ export default function CardFlexWrapper({ children, isOpenComment, setIsOpenComm
       <BottomComment 
       isOpen={isOpenComment} 
       onClose={() => setIsOpenComment(false)} 
-      postId={activePostId}
+      postId={activePostId ?? undefined}
       />
     </>
   )
