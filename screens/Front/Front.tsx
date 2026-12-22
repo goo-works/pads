@@ -20,7 +20,7 @@ export default function Front() {
 
       <div className={`${styles.bgText} unselectable`}>
         <div className={styles.topLeft}>
-          <p>GAME CLIP<br />SHARE<br />COMNUNITY
+          <p>GAME CLIP<br />SHARE<br />COMMUNITY
           </p>
         </div>
         <div className={styles.topRight}>

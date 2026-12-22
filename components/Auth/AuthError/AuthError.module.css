@@ -8,8 +8,8 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  font-size: var(--fs-07);
+  font-size: var(--fs-08);
   font-weight: 500;
-  background-color: var(--color-bg-red);
+  background-color: var(--color-bg-error);
   color: var(--color-text-dark);
 }

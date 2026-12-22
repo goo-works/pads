@@ -36,7 +36,9 @@ export default function VideoCard( { post, onOpenComment } : VideoCardProps ) {
   const videoUrl = post.videoUrl ?? undefined;
   const [videoDuration, setVideoDuration] = useState<string>("00:00");
 
-  const isLikedByMe = post.likedUsers?.includes(currentUser?.userId || "") || false;
+  const isLikedByMe = currentUser?.userId
+    ? (post.likedUsers?.includes(currentUser.userId) ?? false)
+    : false;
   const [isPlaying, setIsPlaying] = useState(false);
 
   // 重複していたuseEffectを1つに統合し、役割を整理
@@ -104,6 +106,12 @@ export default function VideoCard( { post, onOpenComment } : VideoCardProps ) {
     }
   }
 
+  console.log({
+  isLikedByMe,
+  myId: currentUser?.userId,
+  likedUsers: post.likedUsers,
+});
+
   return (
     <div className={styles.videoCardContainer}>
 
@@ -152,8 +160,18 @@ export default function VideoCard( { post, onOpenComment } : VideoCardProps ) {
 
         <div className={styles.actionBar}>
           <div className={styles.actionWrapper}>
-            <button className={styles.actionItem} onClick={() => toggleLikePost(post.postId, post.userId)}>
+          <button
+            type="button"
+            className={styles.actionItem}
+            onClick={() => {
+              if (!currentUser?.userId) return;
+              toggleLikePost(post.postId, currentUser.userId);
+            }}
+            >
               <Icon type={isLikedByMe ? "heartFill" : "heart"} />
+
+              
+            
               <span>{post.likeCount}</span>
             </button>
 

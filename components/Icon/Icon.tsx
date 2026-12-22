@@ -18,7 +18,8 @@ export type IconText =
 const ColorMap = {
   gray: "var(--color-text-muted)",
   white: "var(--color-text-white)",
-  blue: "var(--color-bg-accent)"
+  blue: "var(--color-bg-accent)",
+  orange: "var(--color-bg-orange)"
 } as const;
 
 type ColorType = keyof typeof ColorMap;
@@ -101,8 +102,10 @@ export function Icon({ type, className, color = "gray" }: IconProps) {
     case "heartFill" :
       return (
         <svg 
-        className={className} 
-        width="20" height="20" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill={actualColor} stroke={actualColor} strokeWidth={2}/></svg>
+        className={className}
+        width="20" height="20" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15.3 9.77778C16.641 8.48 18 6.92444 18 4.88889C18 3.59227 17.4785 2.34877 16.5502 1.43192C15.6219 0.515078 14.3628 0 13.05 0C11.466 0 10.35 0.444444 9 1.77778C7.65 0.444444 6.534 0 4.95 0C3.63718 0 2.37813 0.515078 1.44982 1.43192C0.521517 2.34877 0 3.59227 0 4.88889C0 6.93333 1.35 8.48889 2.7 9.77778L9 16L15.3 9.77778Z" fill={ColorMap["orange"]} />
+        </svg>
       )
       
     case "comment" :

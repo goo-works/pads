@@ -34,15 +34,15 @@ const navArray = [
 
 export default function BottomNav() {
 
-  const { setScreen, isActive, setIsActive} = useScreen()
-  const { isAuthenticated, isAuthModalOpen, setIsAuthModalOpen } = useAuth()
+  const { setScreen, isActive, setIsActive} = useScreen();
+  const { isAuthenticated, isAuthModalOpen, setIsAuthModalOpen } = useAuth();
 
   const handleTabClick = (variant: NavVariant): boolean => {
     const protectedTabs: NavVariant[] = ['post', 'message', 'notice', 'user'];
 
     if(protectedTabs.includes(variant) && !isAuthenticated ) {
-      setIsAuthModalOpen(true)
-      return false
+      // setIsAuthModalOpen(true)
+      // return false
     }
     return true
   }
@@ -52,8 +52,8 @@ export default function BottomNav() {
     const canNavigate = handleTabClick(nav)
     
     if(canNavigate) {
-      setScreen(nav)
-      setIsActive(nav)
+      setScreen(nav);
+      setIsActive(nav);
     }
   }
 

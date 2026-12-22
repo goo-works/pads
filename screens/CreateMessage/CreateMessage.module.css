@@ -10,7 +10,7 @@
 }
 
 .errorText {
-  color: var(--color-text-red, #ff4d4f);
+  color: var(--color-text-error);
   font-size: var(--fs-07);
   font-weight: 600;
   margin-top: 10px;

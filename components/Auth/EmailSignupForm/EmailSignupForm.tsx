@@ -7,10 +7,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { auth, googleProvider } from '@/lib/firebase';
 import { createUserWithEmailAndPassword, signInWithPopup } from 'firebase/auth';
 import FormInput from '@/components/Auth/FormInput/FormInput';
-import AuthError from '@/components/Auth/AuthError/AuthError';
 import Button from '@/components/Button/Button';
 import styles from '@/components/Auth/EmailLoginForm/EmailLoginForm.module.css';
-import { GoogleLogin } from '../GoogleLogin/GoogleLogin';
+import { useAuth } from '@/context/AuthContext/AuthContext';
 
 const formSchema = z.object({
   email: z
@@ -30,9 +29,8 @@ type EmailSignupFormProps = {
 };
 
 export default function EmailSignForm({ onClose }: EmailSignupFormProps) {
-  const [loading, setLoading] = useState<boolean>(false);
-  const [serverError, setServerError] = useState<string | null>(null);
   const { setScreen } = useScreen();
+  const { setServerError } = useAuth();
 
   const {
     register,
@@ -52,9 +50,12 @@ export default function EmailSignForm({ onClose }: EmailSignupFormProps) {
 
   const onSubmit = async (data: FormValues) => {
     setServerError(null);
+
     try {
-      setLoading(true);
-      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      await createUserWithEmailAndPassword(auth, 
+      data.email, 
+      data.password);
+
       reset();
       setScreen("home");
       onClose();
@@ -64,28 +65,11 @@ export default function EmailSignForm({ onClose }: EmailSignupFormProps) {
       } else {
         setServerError("登録処理中にエラーが発生しました。時間をおいて再度お試しください。");
       }
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleGoogleSignup = async () => {
-    setServerError(null);
-    try {
-      setLoading(true); // ← 追加
-      await signInWithPopup(auth, googleProvider);
-      setScreen("home");
-      onClose(); // ← 成功した時だけ閉じる！
-    } catch (error: any) {
-      setServerError("Googleログイン中にエラーが発生しました。");
-    } finally {
-      setLoading(false);
     }
   };
 
   return (
     <>
-      {serverError && <AuthError message={serverError} />}
 
       <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
         {inputFields.map((field) => (
@@ -102,12 +86,12 @@ export default function EmailSignForm({ onClose }: EmailSignupFormProps) {
           type="submit"
           variant="default"
           size="large"
-          disabled={isSubmitting || loading}
+          disabled={isSubmitting}
         >
-          {isSubmitting || loading ? "登録中..." : "登録"}
+          {isSubmitting ? "登録中..." : "登録"}
         </Button>
 
-        <GoogleLogin googleLogin={handleGoogleSignup} />
+    
       </form>
     </>
   );

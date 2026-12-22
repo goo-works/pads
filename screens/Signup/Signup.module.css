@@ -2,10 +2,11 @@
   display: flex;
   flex-direction: column;
   gap: var(--gap-03);
+  margin-top: 64px;
 }
 
 .alreadyMember {
-  font-size: var(--fs-07);
+  font-size: var(--fs-09);
   color: var(--color-text-white);
   text-align: center;
   margin-top: 16px;

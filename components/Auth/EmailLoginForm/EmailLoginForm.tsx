@@ -1,91 +1,85 @@
 "use client";
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
-import { useScreen } from '@/context/ScreenContext/ScreenContext';
-import { z } from "zod";
-import { zodResolver } from '@hookform/resolvers/zod';
-import { auth, googleProvider } from '@/lib/firebase';
-import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
-import FormInput from '@/components/Auth/FormInput/FormInput';
-import AuthError from '@/components/Auth/AuthError/AuthError';
-import Button from '@/components/Button/Button';
+
 import styles from '@/components/Auth/EmailLoginForm/EmailLoginForm.module.css';
-import { GoogleLogin } from '../GoogleLogin/GoogleLogin';
+import { useForm } from 'react-hook-form';
+import { z } from 'zod';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { auth } from '@/lib/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { useScreen } from '@/context/ScreenContext/ScreenContext';
+import { useGoogleAuth } from "@/hooks/useGoogleAuth";
+import FormInput from '@/components/Auth/FormInput/FormInput';
+import Button from '@/components/Button/Button';
+import { GoogleLogin } from '@/components/Auth/GoogleLogin/GoogleLogin';
+import { useAuth } from '@/context/AuthContext/AuthContext';
 
 const formSchema = z.object({
-  email: z
-    .email({ message: "正しいメールアドレスの形式で入力してください" })
-    .min(1, { message: "メールアドレスは必須です" }),
-  password: z.string().min(12, { message: "パスワードは12文字以上必要です" }),
+  email: z.email({message: "正しいメールアドレスの形式で入力してください"}).min(1, {message: "メールアドレスは必須です"}),
+  password: z.string().min(1, {message: "パスワードを入力してください"}).min(12, {message: "12文字以上のパスワードを入力してください"}).max(20, { message: "20文字以下のパスワードにしてください" })
 });
 
-type FormValues = z.infer<typeof formSchema>;
+type formValues = z.infer<typeof formSchema>;
 
 export default function EmailLoginForm() {
+
+  const { setServerError } = useAuth();
+
   const { setScreen } = useScreen();
-  const [loading, setLoading] = useState<boolean>(false);
-  const [serverError, setServerError] = useState<string | null>(null);
+  const { isGoogleLoading, handleGoogleAuth } = useGoogleAuth(setServerError);
 
   const {
     register,
     handleSubmit,
     watch,
     reset,
-    formState: { errors },
-  } = useForm<FormValues>({
+    formState: { errors, isSubmitting }
+  } = useForm({
     resolver: zodResolver(formSchema),
     mode: "onBlur",
   });
 
-  const inputFields: { name: keyof FormValues; type: "text" | "email" | "password"; placeholder: string }[] = [
+  const inputFields : {
+    name: keyof formValues;
+    type: "text" | "email" | "password";
+    placeholder: string
+   }[] = [
     { name: "email", type: "email", placeholder: "メールアドレス" },
     { name: "password", type: "password", placeholder: "パスワード" },
   ];
 
-  const onSubmit = async (data: FormValues) => {
+  const handleLoginSubmit = async (data: formValues) => {
     setServerError(null);
+
     try {
-      setLoading(true);
-      await signInWithEmailAndPassword(auth, data.email, data.password);
+
+      await signInWithEmailAndPassword(auth, 
+        data.email,
+        data.password
+      );
+
       reset();
       setScreen("home");
-    } catch (error: any) {
-      if (
-        error.code === "auth/invalid-credential" ||
-        error.code === "auth/user-not-found" ||
-        error.code === "auth/wrong-password"
-      ) {
-        setServerError("メールアドレスまたはパスワードが正しくありません。");
-      } else {
-        setServerError("ログイン処理中にエラーが発生しました。時間をおいて再度お試しください。");
-      }
-    } finally {
-      setLoading(false);
-    }
-  };
 
-  const handleGoogleSignup = async () => {
-    setServerError(null);
-    try {
-      setLoading(true); 
-      await signInWithPopup(auth, googleProvider);
-      setScreen("home");
     } catch (error: any) {
-      setServerError("Googleログイン中にエラーが発生しました。");
-    } finally {
-      setLoading(false);
+      if (error.code === "auth/email-already-in-use") {
+        setServerError("このメールアドレスは既に登録されています。");
+      } else if (error.code === "auth/invalid-credential") {
+        setServerError("メールアドレスまたは、パスワードが間違っています。")
+      } else {
+        setServerError("登録処理中にエラーが発生しました。時間をおいて再度お試しください。");
+      }
     }
   };
 
   const email = watch("email");
   const password = watch("password");
-  const isFilled = !!email && !!password;
-
+  const isLoading = isGoogleLoading || isSubmitting
+  
   return (
-    <>
-      {serverError && <AuthError message={serverError} />}
+    <div className={styles.container}>
 
-      <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+      <form className={styles.form} onSubmit={handleSubmit(handleLoginSubmit)}>
+
         {inputFields.map((field) => (
           <FormInput
             key={field.name}
@@ -100,13 +94,13 @@ export default function EmailLoginForm() {
           type="submit"
           variant="login"
           size="large"
-          disabled={!isFilled || loading}
-        >
-          {loading ? "ログイン中..." : "ログイン"}
-        </Button>
+          disabled={isSubmitting}
+        >ログイン</Button>
 
-        <GoogleLogin googleLogin={handleGoogleSignup} />
+        <GoogleLogin googleLogin={handleGoogleAuth} />
+
+
       </form>
-    </>
+    </div>
   );
 }

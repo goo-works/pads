@@ -1,9 +1,7 @@
 "use client";
-import { useState } from "react";
 import styles from '@/components/Auth/AuthGuardModal/AuthGuardModal.module.css'
 import Button from "@/components/Button/Button";
 import { useScreen } from "@/context/ScreenContext/ScreenContext";
-
 
 type AuthGuardModalProps = {
   isOpen: boolean;

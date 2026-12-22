@@ -8,7 +8,7 @@
   background: var(--color-bg-dark);
   width: 100vw;
   height: 100px;
-  margin: -32px calc(50% - 50vw) 0;
+  margin: -48px calc(50% - 50vw) 0;
   object-fit: cover;
   overflow: hidden;
   flex-shrink: 0;

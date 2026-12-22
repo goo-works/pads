@@ -23,6 +23,29 @@ body select {
   user-select: none;
 }
 
+
+html, body {
+  overflow: hidden;     
+  overscroll-behavior: none; 
+  touch-action: none;   
+  height: 100dvh;   
+}
+
+input,
+textarea,
+select,
+button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
 :root {
   /* ==========================================================================
      1列目: Background Colors (背景色)
@@ -30,10 +53,11 @@ body select {
   --color-bg-primary: #0D1B2C;       /* 1個目: メインとなる深いネイビー（プライマリー） */
   --color-bg-accent: #0683C6;        /* 2個目: 鮮やかなブルー（アクセント） */
   --color-bg-secondary: #14263C;     /* 3個目: ややマイルドなネイビー（セカンダリー） */
+  --color-bg-orange: #C67006;
   --color-bg-dark: #0C2033;          /* 4個目: 最も暗いネイビー */
   --color-bg-form: #C4D9E4;          /* 5個目: ホワイト */
   --color-bg-white: #fff;          /* 5個目: ホワイト */
-  --color-bg-red: #BF4D4D;          /* 5個目: ホワイト */
+  --color-bg-error: #E94B17;          /* 5個目: エラー */
 
   /* ==========================================================================
      2列目: Text Colors (文字色)
@@ -41,7 +65,7 @@ body select {
   --color-text-dark: #0b1d33;       /* 1個目: 白（暗い背景用、または未設定枠） */
   --color-text-white: #ffffff;       /* 2個目: 白（暗い背景用、または未設定枠） */
   --color-text-muted: #a0aec0;       /* 3個目: グレー（補足テキスト・無効化用） */
-  --color-text-red: #BF4D4D;       /* 4個目: 赤（注意用） */
+  --color-text-error: #E94B17;       /* 4個目: エラー（注意用） */
   --color-text-blue: #0683C6;       /* 5個目: 白（暗い背景用、または未設定枠） */
 
   /* ==========================================================================
@@ -138,6 +162,17 @@ body select {
   flex-direction: column;
 }
 
+@media screen and (max-width: 767px) {
+  .container {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    margin: 0;
+    border: none;
+  }
+}
+
 .wrapper {
   width: 100%;
   height: 100%;
@@ -148,7 +183,7 @@ body select {
 .inner {
   display: flex;
   flex-direction: column;
-  padding: 32px 15px 0;
+  padding: 48px 15px 0;
   min-height: 100%;
 }
 

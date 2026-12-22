@@ -21,7 +21,7 @@ export type SystemSender = {
   avatarSrc?: string
 }
 
-export type Sedner = User | SystemSender;
+export type Sender = User | SystemSender;
 
 
 // 初期値

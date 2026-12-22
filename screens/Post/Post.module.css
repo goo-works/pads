@@ -105,7 +105,7 @@
   background: transparent;
   color: var(--color-text-muted);
   font-family: inherit;
-  font-size: var(--fs-07);
+  font-size: var(--fs-09);
   line-height: 1.6;
 }
 
@@ -124,7 +124,7 @@
 }
 
 .characterCount span.red {
-  color: var(--color-text-red);
+  color: var(--color-text-error);
 }
 
 .gameSelectWrapper {

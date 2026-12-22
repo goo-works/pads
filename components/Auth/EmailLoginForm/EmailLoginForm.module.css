@@ -1,7 +1,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--gap-03);
+  gap: var(--gap-02);
   margin: 24px 0;
 }
 

@@ -13,6 +13,8 @@ type AuthContextType = {
   logout: () => void;
   updateUserName: (newName: string) => Promise<void>;
   setIsAuthModalOpen : React.Dispatch<React.SetStateAction<boolean>>;
+  serverError: string | null;
+  setServerError: React.Dispatch<React.SetStateAction<string | null>>
 }
 
 type AuthContextProps = {
@@ -27,6 +29,8 @@ export function AuthProvider( { children } : AuthContextProps ) {
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const isAuthenticated = user !== null;
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
+  const [serverError, setServerError] = useState<string | null>(null);
+
 
   const { screen } = useScreen();
 
@@ -68,7 +72,7 @@ export function AuthProvider( { children } : AuthContextProps ) {
       if(!prevUser) return null;
       return {
         ...prevUser,
-        name: newName,
+        userName: newName,
       }
     })
   }
@@ -82,6 +86,7 @@ export function AuthProvider( { children } : AuthContextProps ) {
       updateUserName,
       isAuthModalOpen,
       setIsAuthModalOpen,
+      serverError, setServerError
     }}
     >
       {children}
