@@ -4,7 +4,6 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import { INITIAL_USER_CONFIG, type User } from '@/types/user';
 import { onAuthStateChanged, signOut, updateProfile } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { useScreen } from '../ScreenContext/ScreenContext';
 
 type AuthContextType = {
   user: User | null;
@@ -26,13 +25,9 @@ export const AuthContext = createContext<AuthContextType | null>(null)
 export function AuthProvider( { children } : AuthContextProps ) {
 
   const [user, setUser] = useState<User | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const isAuthenticated = user !== null;
   const [isAuthModalOpen, setIsAuthModalOpen] = useState<boolean>(false);
   const [serverError, setServerError] = useState<string | null>(null);
-
-
-  const { screen } = useScreen();
 
 
    useEffect(() => {
@@ -50,7 +45,6 @@ export function AuthProvider( { children } : AuthContextProps ) {
       } else {
         setUser(null);
       }
-      setIsLoading(false);
     });
     return () => unsubscribe();
   }, []);

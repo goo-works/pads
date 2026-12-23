@@ -7,7 +7,7 @@ export type User  = {
   userName: string
   email: string
   plan: UserPlan
-  avatarSrc?: string
+  avatarSrc?: string 
   coverSrc?: string
   selfIntroduction?: string
   tags?: string

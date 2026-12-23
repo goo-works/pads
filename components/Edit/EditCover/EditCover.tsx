@@ -1,7 +1,7 @@
 import styles from '@/components/Edit/EditCover/EditCover.module.css'
 
 type EditCoverProps = {
-  coverSrc: string | undefined
+  coverSrc: string | null
   action: (e: React.ChangeEvent<HTMLInputElement>) => void
 }
 

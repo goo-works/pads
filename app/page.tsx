@@ -16,6 +16,7 @@ import { removeActiveNav, removeScreen } from '@/utils/screenStorage';
 import EditUser from '@/screens/EditUser/EditUser';
 import CreateMessage from '@/screens/CreateMessage/CreateMessage';
 import { useAuth } from '@/context/AuthContext/AuthContext';
+import EmailSignup from '@/screens/EmailSignup/EmailSignup';
 
 export default function App() {
   const { screen, setScreen } = useScreen();
@@ -47,6 +48,7 @@ export default function App() {
 
       {screen === "start" && <Front />}
       {screen === "select" && <Signup />}
+      {screen === "emailSignup" && <EmailSignup />}
       {screen === "login" && <Login />}
       {screen === "home" && <Home />}
       {screen === "post" && <Post />}

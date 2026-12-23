@@ -5,11 +5,16 @@ import EmailLoginForm from '@/components/Auth/EmailLoginForm/EmailLoginForm'
 import BackButton from '@/components/BackButton/BackButton'
 import { useAuth } from '@/context/AuthContext/AuthContext'
 import AuthError from '@/components/Auth/AuthError/AuthError'
+import { useEffect } from 'react'
 
 export default function Login() {
 
   const { setScreen } = useScreen();
-  const { serverError } = useAuth();
+  const { serverError, setServerError } = useAuth();
+
+  useEffect(() => {
+    return () => setServerError(null);
+  }, [setServerError]);
 
   const handleBack = () => {
     setScreen("select")

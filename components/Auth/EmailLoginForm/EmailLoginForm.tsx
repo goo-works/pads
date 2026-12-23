@@ -14,8 +14,14 @@ import { GoogleLogin } from '@/components/Auth/GoogleLogin/GoogleLogin';
 import { useAuth } from '@/context/AuthContext/AuthContext';
 
 const formSchema = z.object({
-  email: z.email({message: "正しいメールアドレスの形式で入力してください"}).min(1, {message: "メールアドレスは必須です"}),
-  password: z.string().min(1, {message: "パスワードを入力してください"}).min(12, {message: "12文字以上のパスワードを入力してください"}).max(20, { message: "20文字以下のパスワードにしてください" })
+  email: z
+    .email({ message: "正しいメールアドレスの形式で入力してください" })
+    .min(1, { message: "メールアドレスは必須です" }),
+  password: z
+    .string()
+    .min(1, { message: "パスワードを入力してください" })
+    .min(12, { message: "12文字以上のパスワードを入力してください" })
+    .max(20, { message: "20文字以下のパスワードにしてください" }),
 });
 
 type formValues = z.infer<typeof formSchema>;
@@ -38,10 +44,10 @@ export default function EmailLoginForm() {
     mode: "onBlur",
   });
 
-  const inputFields : {
+  const inputFields: {
     name: keyof formValues;
     type: "text" | "email" | "password";
-    placeholder: string
+    placeholder: string;
    }[] = [
     { name: "email", type: "email", placeholder: "メールアドレス" },
     { name: "password", type: "password", placeholder: "パスワード" },
@@ -66,13 +72,11 @@ export default function EmailLoginForm() {
       } else if (error.code === "auth/invalid-credential") {
         setServerError("メールアドレスまたは、パスワードが間違っています。")
       } else {
-        setServerError("登録処理中にエラーが発生しました。時間をおいて再度お試しください。");
+        setServerError("ログイン処理中にエラーが発生しました。時間をおいて再度お試しください。");
       }
     }
   };
 
-  const email = watch("email");
-  const password = watch("password");
   const isLoading = isGoogleLoading || isSubmitting
   
   return (
@@ -94,8 +98,8 @@ export default function EmailLoginForm() {
           type="submit"
           variant="login"
           size="large"
-          disabled={isSubmitting}
-        >ログイン</Button>
+          disabled={isLoading}
+        >{isSubmitting ? "ログイン中..." : "ログイン"}</Button>
 
         <GoogleLogin googleLogin={handleGoogleAuth} />
 

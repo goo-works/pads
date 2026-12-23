@@ -25,6 +25,7 @@ type PostContextProps = {
 
 export function PostProvider( { children } : PostContextProps ) {
 
+
   const [posts, setPosts] = useState<PostInfo[]>(() => {
     return getPost() || []
   })
@@ -74,10 +75,10 @@ export function PostProvider( { children } : PostContextProps ) {
   }
 
   const deletePost = (userId: string, postId: string) => {
-    if(!userId || !postId) return
+    if(!userId || !postId) return;
 
     setPosts((prev) => {
-      const update = prev.filter((post) => post.postId !== postId)
+      const update = prev.filter((post) => !(post.postId === postId && post.userId === userId));
       savePost(update)
       return update
     })
@@ -88,7 +89,7 @@ export function PostProvider( { children } : PostContextProps ) {
 
     const targetPost = posts.find((post) => post.postId === postId)
 
-    if(!targetPost) return
+    if (!targetPost || targetPost.userId !== userId) return;
 
     setPosts((prev) => {
       const update = prev.filter((post) => post.postId !== postId)
@@ -151,29 +152,32 @@ export function PostProvider( { children } : PostContextProps ) {
   }
 
   const toggleLikePost = async (postId: string, currentUserId: string) => {
-    if(!postId || !currentUserId) return
-    const update = posts.map((post) => {
+    if(!postId || !currentUserId) return;
 
-      if(post.postId === postId) {
-        const isAlreadyLiked = post.likedUsers?.includes(currentUserId) || false
-        const newLikedUsers = isAlreadyLiked ? post.likedUsers?.filter((id) => id !== currentUserId) || []
-        : [...(post.likedUsers) || [], currentUserId]  
+    setPosts((prev) => {
+      const update = prev.map((post) => {
+        if(post.postId !== postId) return post;
+
+        const likedUsers = post.likedUsers || [];
+        const isAlreadyLiked = likedUsers.includes(currentUserId);
+        const newLikedUsers = isAlreadyLiked
+        ? likedUsers.filter((id) => id !== currentUserId)
+        : [...likedUsers, currentUserId];
 
         return {
           ...post,
           likedUsers: newLikedUsers,
           likeCount: newLikedUsers.length,
-          isLiked: !isAlreadyLiked
-        }
+          isLiked: !isAlreadyLiked,
+        };
 
-      }
-      return post
-    })
+      });
 
-    setPosts(update)
-    savePost(update)
+      savePost(update);
+      return update;
 
-  }
+    });
+  };
 
   return (
     <PostContext.Provider

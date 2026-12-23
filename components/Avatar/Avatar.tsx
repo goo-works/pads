@@ -3,7 +3,7 @@ import styles from '@/components/Avatar/Avatar.module.css';
 export const defaultIcon = '/assets/default/default-icon.png';
 
 type AvatarProps = {
-  src?: string | undefined;
+  src?: string | null;
   sizeVariant: 'small' | 'medium' | 'large';
   profileAvatar?: boolean
 };

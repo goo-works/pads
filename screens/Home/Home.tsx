@@ -8,12 +8,12 @@ import styles from '@/screens/Home/Home.module.css'
 import { useScreen } from '@/context/ScreenContext/ScreenContext'
 import CardFlexWrapper from '@/components/CardFlexWrapper/CardFlexWrapper'
 import { usePost } from '@/context/PostContext/PostContext'
-import BottomComment from '@/components/BottomComment/BottomComment'
+import { useUser } from '@/context/UserContext/UserContext';
 
 const tabArray = [
   {
     id: 1,
-    name: "おすすめ",
+    name: "タイムライン",
     variant: "recommend"
   },
   {
@@ -30,11 +30,27 @@ const tabArray = [
 
 export default function Home() {
 
-  const { posts } = usePost()
-  const [isActive, setIsActive] = useState<"recommend" | "follow" | "popular">('recommend')
-  const { setScreen } = useScreen()
-  const [isOpenComment, setIsOpenComment] = useState<boolean>(false)
-  const [activePostId, setActivePostId] = useState<string | null>(null)
+  const { posts } = usePost();
+  const { currentUser } = useUser();
+  const [isActive, setIsActive] = useState<"recommend" | "follow" | "popular">('recommend');
+  const { setScreen } = useScreen();
+  const [isOpenComment, setIsOpenComment] = useState<boolean>(false);
+  const [activePostId, setActivePostId] = useState<string | null>(null);
+
+  const filteredPosts = posts
+    .filter((post) => {
+      if (isActive === "follow") {
+        return currentUser?.following?.includes(post.userId);
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      if (isActive === "popular") {
+        return b.likeCount - a.likeCount;
+      }
+      return 0;
+    });
+
 
   return (
     <div className={styles.root}>
@@ -62,7 +78,7 @@ export default function Home() {
             setIsOpenComment={setIsOpenComment}
             activePostId={activePostId} 
           >
-            {posts.map((post) => (
+            {filteredPosts.map((post) => (
               <VideoCard 
                 key={post.postId} 
                 post={post} 
