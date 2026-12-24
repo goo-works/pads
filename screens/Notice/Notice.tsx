@@ -10,6 +10,7 @@ import SearchFormWrapper from '@/components/SearchFormWrapper/SearchFormWrapper'
 import ListItemCard from '@/components/ListItemCard/ListItemCard'
 import type { ListItemData } from '@/components/ListItemCard/type'
 import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper'
+import { getAvatarUrl } from "@/utils/avatar";
 
 const tabArray = [
   { id: 1, name: "すべて", variant: "all" },
@@ -22,98 +23,100 @@ const tabArray = [
 const NoticeArray = [
   {
     id: "1",
-    userAvatar: "https://picsum.photos/200/300",
-    userName: "kenta_gg",
+    userAvatar: getAvatarUrl("riku_fps"),
+    userName: "riku_fps",
     text: "あなたの投稿にいいねしました",
     createdAt: new Date(Date.now() - 1000 * 60 * 5).toISOString(),
     unread: 1,
     read: false,
-    variant: "nice"
+    variant: "nice",
   },
-  // {
-  //   id: "2",
-  //   userAvatar: "https://picsum.photos/200/300",
-  //   userName: "yamada_apex",
-  //   text: "このクリップの感度設定とボタン配置教えてほしいです！",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-  //   unread: 1,
-  //   read: false,
-  //   variant: "comment"
-  // },
-  // {
-  //   id: "3",
-  //   userAvatar: "https://picsum.photos/200/300",
-  //   userName: "taka_stream",
-  //   text: "あなたをフォローしました",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-  //   unread: 0,
-  //   read: true,
-  //   variant: "follow"
-  // },
-  // {
-  //   id: "4",
-  //   userAvatar: "",
-  //   userName: "システム管理者",
-  //   text: "コミュニティガイドラインが更新されました。マイページよりご確認ください。",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-  //   unread: 0,
-  //   read: true,
-  //   variant: "system"
-  // },
-  // {
-  //   id: "5",
-  //   userAvatar: "https://picsum.photos/200/300",
-  //   userName: "satou_dbd",
-  //   text: "立ち回りがめちゃくちゃ参考になります！また動画待ってます！",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(),
-  //   unread: 2,
-  //   read: false,
-  //   variant: "comment"
-  // },
-  // {
-  //   id: "6",
-  //   userAvatar: "https://picsum.photos/200/300",
-  //   userName: "fps_charlie",
-  //   text: "あなたの投稿にいいねしました",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
-  //   unread: 0,
-  //   read: true,
-  //   variant: "nice"
-  // },
-  // {
-  //   id: "7",
-  //   userAvatar: "https://picsum.photos/200/300",
-  //   userName: "neon_vlog",
-  //   text: "あなたをフォローしました",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 36).toISOString(),
-  //   unread: 0,
-  //   read: true,
-  //   variant: "follow"
-  // },
-  // {
-  //   id: "8",
-  //   userAvatar: "", 
-  //   userName: "システムインフォ",
-  //   text: "本日22:00〜23:00の間、サーバーメンテナンスを実施いたします。",
-  //   createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
-  //   unread: 0,
-  //   read: true,
-  //   variant: "system"
-  // }
+  {
+    id: "2",
+    userAvatar: getAvatarUrl("haruka_val"),
+    userName: "haruka_val",
+    text: "このピークのタイミング完璧すぎる！クリップ保存しました！",
+    createdAt: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
+    unread: 1,
+    read: false,
+    variant: "comment",
+  },
+  {
+    id: "3",
+    userAvatar: getAvatarUrl("sora_montage"),
+    userName: "sora_montage",
+    text: "あなたをフォローしました",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
+    unread: 0,
+    read: true,
+    variant: "follow",
+  },
+  {
+    id: "4",
+    userAvatar: "",
+    userName: "PADS運営チーム",
+    text: "新機能：動画投稿時のサムネイル自動生成に対応しました。",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 6).toISOString(),
+    unread: 1,
+    read: false,
+    variant: "system",
+  },
+  {
+    id: "5",
+    userAvatar: getAvatarUrl("mio_support"),
+    userName: "mio_support",
+    text: "立ち回りの解説すごく分かりやすかったです！次回も楽しみにしてます！",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 12).toISOString(),
+    unread: 0,
+    read: true,
+    variant: "comment",
+  },
+  {
+    id: "6",
+    userAvatar: getAvatarUrl("yuto_apex"),
+    userName: "yuto_apex",
+    text: "あなたの投稿にいいねしました",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 20).toISOString(),
+    unread: 0,
+    read: true,
+    variant: "nice",
+  },
+  {
+    id: "7",
+    userAvatar: getAvatarUrl("kana_clip"),
+    userName: "kana_clip",
+    text: "あなたをフォローしました",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 36).toISOString(),
+    unread: 0,
+    read: true,
+    variant: "follow",
+  },
+  {
+    id: "8",
+    userAvatar: "",
+    userName: "システムインフォ",
+    text: "コミュニティガイドラインが更新されました。設定画面よりご確認ください。",
+    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 48).toISOString(),
+    unread: 0,
+    read: true,
+    variant: "system",
+  },
 ];
 
 export default function Notice() {
-  const [isActive, setIsActive] = useState<"all" | "nice" | "comment" | "follow" | "system">('all')
-  const [inputField, setInputField] = useState<string>("")
+  const [isActive, setIsActive] = useState<"all" | "nice" | "comment" | "follow" | "system">('all');
+  const [inputField, setInputField] = useState<string>("");
 
   const displayContents = useMemo(() => {
     if (isActive === "all") return NoticeArray;
     return NoticeArray.filter((item) => item.variant === isActive);
   }, [isActive])
 
+  const keyword = inputField.trim().toLowerCase()
+
   const filterContents = useMemo(() => {
     return displayContents.filter((item) => 
-      item.userName.toLowerCase().startsWith(inputField.toLowerCase())
+      item.text.toLowerCase().includes(keyword) || item.userName.toLowerCase().includes(keyword)
     )
   }, [displayContents, inputField])
 

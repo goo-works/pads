@@ -41,8 +41,8 @@ export default function BottomNav() {
     const protectedTabs: NavVariant[] = ['post', 'message', 'notice', 'user'];
 
     if(protectedTabs.includes(variant) && !isAuthenticated ) {
-      // setIsAuthModalOpen(true)
-      // return false
+      setIsAuthModalOpen(true)
+      return false
     }
     return true
   }

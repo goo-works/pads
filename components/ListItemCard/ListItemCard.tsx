@@ -17,7 +17,8 @@ export default function ListItemCard({ mode, data }: ListItemCardProps) {
   const userName = data.sender?.userName || "システム通知";
   const avatarSrc = data.sender?.avatarSrc || "";
 
-  const isFollowing = DummyFollowingUsers.some((user) => user.userName === userName);
+  const isFollowing = data.variant === "follow" ? data.isFollowing : DummyFollowingUsers.some((user) => user.userName === userName);
+
 
   const renderNoticeText = () => {
 
@@ -83,7 +84,10 @@ export default function ListItemCard({ mode, data }: ListItemCardProps) {
           </div>
 
           {mode === "follow" && data.variant === "follow" ? (
-            <div className={styles.followAction}>
+            <div
+              className={styles.followAction}
+              onClick={(e) => e.stopPropagation()}
+            >
               <Button
                 variant="default"
                 className={`${styles.followBtn} ${isFollowing ? styles.followingMode : styles.followMode}`}

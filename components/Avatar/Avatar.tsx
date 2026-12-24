@@ -28,7 +28,14 @@ function Avatar({ src, sizeVariant, profileAvatar = false }: AvatarProps) {
     <div 
       className={`${styles.avatar} ${profileAvatar ? styles.profileAvatar : ""}  ${sizeContent()}`} 
     >
-      <img src={src || defaultIcon} alt="ユーザーアバター" />
+    <img
+      src={src || defaultIcon}
+      alt="ユーザーアバター"
+      referrerPolicy="no-referrer"
+      onError={(e) => {
+        e.currentTarget.src = defaultIcon;
+      }}
+    />
     </div>
   );
 }

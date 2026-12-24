@@ -12,7 +12,6 @@ import BackButton from '@/components/BackButton/BackButton'
 import { useScreen } from '@/context/ScreenContext/ScreenContext'
 import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper'
 import ListItemCard from '@/components/ListItemCard/ListItemCard'
-import { DummyFollowingUsers, DummyFollowersUsers } from '@/utils/dummyData/dummyData'
 import { useUser } from '@/context/UserContext/UserContext'
 import { usePost } from '@/context/PostContext/PostContext'
 import CardFlexWrapper from '@/components/CardFlexWrapper/CardFlexWrapper'
@@ -42,17 +41,20 @@ export default function Search() {
   const [isOpenComment, setIsOpenComment] = useState<boolean>(false)
   const [activePostId, setActivePostId] = useState<string | null>(null)
 
+  const keyword = inputField.trim().toLowerCase();
+
   const filteredUsers = useMemo(() => {
     return users.filter((user) => 
-      user.userName.toLowerCase().startsWith(inputField.toLowerCase())
+      user.userId !== currentUser?.userId &&
+      user.userName.toLowerCase().includes(keyword)
     )
-  }, [users, inputField])
+  }, [users, currentUser?.userId, keyword]);
 
   const filteredPosts = useMemo(() => {
     return posts.filter((post) => 
-      post.postDescription.toLowerCase().includes(inputField.toLowerCase())
+      post.postDescription.toLowerCase().includes(keyword) || post.postTags.some((tag) => tag.toLowerCase().includes(keyword))
     )
-  }, [posts, inputField])
+  }, [posts, keyword])
 
   const placeholderContent = () => {
     switch (isActive) {

@@ -14,11 +14,11 @@ type BottomCommentProps = {
 }
 
 export default function BottomComment({ isOpen, onClose, postId }: BottomCommentProps) {
-  const { currentUser } = useUser()
-  const { formatRelativeTime } = useUI()
-  const [commentText, setCommentText] = useState("")
-  const { posts, addComment, deleteComment } = usePost() 
-  const [loading, setLoading] = useState<boolean>(false)
+  const { currentUser, users } = useUser();
+  const { formatRelativeTime } = useUI();
+  const [commentText, setCommentText] = useState("");
+  const { posts, addComment, deleteComment } = usePost();
+  const [loading, setLoading] = useState<boolean>(false);
   
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -121,12 +121,14 @@ export default function BottomComment({ isOpen, onClose, postId }: BottomComment
             sortedComments.map((comment: Comment) => {
               const isReply = comment.content.trim().startsWith('@');
 
+              const commentAuthor = users.find((u) => u.userId === comment.userId);
               return (
                 <div 
                   key={comment.id} 
                   className={`${styles.item} ${isReply ? styles.replyItem : ''}`}
                 >
-                  <Avatar sizeVariant="small" />
+                  
+                  <Avatar src={commentAuthor?.avatarSrc} sizeVariant="small" />
 
                   <div className={styles.commentBody}>
                     <div className={styles.userInfoTop}>

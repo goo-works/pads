@@ -1,3 +1,4 @@
+"use client";
 import { useMemo, useState } from 'react'
 import BottomNav from '@/components/BottomNav/BottomNav'
 import HeaderBg from '@/components/HeaderBg/HeaderBg'

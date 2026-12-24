@@ -39,38 +39,36 @@ export function useVideoCard(post: PostInfo) {
   const isLikedByMe = activeUserId ? (post.likedUsers?.includes(activeUserId) ?? false) : false;
 
   useEffect(() => {
-    if (!post.videoUrl) return;
+
+    if(!post.videoUrl) return;
 
     let isCurrent = true;
     const videoEl = document.createElement("video");
     videoEl.src = post.videoUrl;
 
     videoEl.onloadedmetadata = () => {
-      if (isCurrent && videoEl.duration) {
+      if(isCurrent && videoEl.duration) {
         setVideoDuration(formatDuration(videoEl.duration));
       }
     };
 
+    const loadThumbnail = async () => {
+      try {
+        const response = await fetch(post.videoUrl!);
+        const blob = await response.blob();
+        const url = await generateVideoThumbnail(blob);
+
+        if(isCurrent) {
+          setGeneratedThumbnail({ postId: post.postId, url });
+        }
+
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
     if (!post.thumbnailUrl) {
-      fetch(post.videoUrl)
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(`動画データの取得に失敗しました: ${response.status}`);
-          }
-          return response.blob();
-        })
-        .then(generateVideoThumbnail)
-        .then((generatedThumbnailUrl) => {
-          if (isCurrent) {
-            setGeneratedThumbnail({
-              postId: post.postId,
-              url: generatedThumbnailUrl,
-            });
-          }
-        })
-        .catch((error) => {
-          console.error("保存済み動画からサムネイルを生成できませんでした:", error);
-        });
+      loadThumbnail();
     }
 
     return () => {
@@ -78,7 +76,8 @@ export function useVideoCard(post: PostInfo) {
       videoEl.removeAttribute("src");
       videoEl.load();
     };
-  }, [post.postId, post.thumbnailUrl, post.videoUrl]);
+
+  },[post.postId, post.thumbnailUrl, post.videoUrl]);
 
   const handleToggleLike = () => {
     if (!activeUserId) return;

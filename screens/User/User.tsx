@@ -14,7 +14,7 @@ import MoreOptionsBtn, { type MenuListType } from '@/components/MoreOptionsBtn/M
 import MoreOptionsBtnWrapper from '@/components/MoreOptionsBtnWrapper/MoreOptionsBtnWrapper'
 import { useScreen } from '@/context/ScreenContext/ScreenContext'
 import Avatar from '@/components/Avatar/Avatar'
-import { DummyFollowingUsers, DummyFollowersUsers } from '@/utils/dummyData/dummyData'
+import { DummyFollowersUsers } from '@/utils/dummyData/dummyData'
 import { useAuth } from '@/context/AuthContext/AuthContext';
 
 const tabArray = [
@@ -38,9 +38,9 @@ const tabArray = [
 
 export default function User() {
   
-  const { setScreen } = useScreen();
+  const { setScreen, setIsActive: screenSetIsActive } = useScreen();
   const { currentUser } = useUser();
-  const { posts, draftPosts } = usePost()
+  const { posts, draftPosts } = usePost();
   const [isActive, setIsActive] = useState<"clip" | "nice" | "draft">('clip')
   const [isMenu, setIsMenu] = useState<boolean>(false)
   const tagArray = Array.isArray(currentUser?.tags)
@@ -50,14 +50,14 @@ export default function User() {
     : [];
   const [isOpenComment, setIsOpenComment] = useState<boolean>(false)
   const [activePostId, setActivePostId] = useState<string | null>(null)
-  const isFollow = DummyFollowingUsers.filter((user) => user.followers.includes(currentUser?.userId || "")).length
+  const isFollow = currentUser?.following?.length || 0
   const isFollower = DummyFollowersUsers.filter((user) => user.following.includes(currentUser?.userId || "")).length
-
   const { logout } = useAuth();
 
-  const handleLogout = () => {
-    logout()
-    setScreen("start")
+  const handleLogout = async () => {
+    await logout();
+    screenSetIsActive("home");
+    setScreen("start");
   }
 
   const MenuArray: MenuListType[] = [
@@ -118,12 +118,7 @@ export default function User() {
               />
 
               <div className={styles.profileActions}>
-                {!currentUser && (
-                  <button className={styles.followButton} type="button" >
-                    フォロー中
-                  </button>
-                )}
-
+  
                 <MoreOptionsBtnWrapper>
 
                   <button className={styles.messageButton} type="button" onClick={() => setIsMenu((prev) => !prev)}>
@@ -156,7 +151,7 @@ export default function User() {
             </div>
 
 
-            {tagArray && (
+            {tagArray.length > 0 && (
               <TagFlexWrapper plus={false}>
 
                 {tagArray.map((tag, index) => (
