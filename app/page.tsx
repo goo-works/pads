@@ -43,8 +43,12 @@ export default function App() {
 
   return (
     <div className='container'>
-      <button onClick={reset} style={{ position: "fixed", top: 0, left: 0, zIndex: 9999 }}>リセット</button>
-      <button onClick={() => setScreen("home")} style={{ position: "fixed", top: 40, left: 0, zIndex: 9999 }}>ホームへ</button>
+      {process.env.NODE_ENV === "development" && (
+        <>  
+        <button onClick={reset} style={{ position: "fixed", top: 0, left: 0, zIndex: 9999 }}>リセット</button>
+        <button onClick={() => setScreen("home")} style={{ position: "fixed", top: 40, left: 0, zIndex: 9999 }}>ホームへ</button>
+        </>
+      )}
 
       {screen === "start" && <Front />}
       {screen === "select" && <Signup />}
