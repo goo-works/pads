@@ -46,6 +46,9 @@ export function useVideoCard(post: PostInfo) {
 
     let isCurrent = true;
     const videoEl = document.createElement("video");
+    videoEl.preload = "metadata";
+    videoEl.muted = true;
+    videoEl.playsInline = true;
     videoEl.src = post.videoUrl;
 
     videoEl.onloadedmetadata = () => {

@@ -259,4 +259,10 @@ button {
   select {
     font-size: 16px !important;
   }
+  input::placeholder,
+  textarea::placeholder,
+  select::placeholder {
+    font-size: 14px !important;
+  }
+
 }

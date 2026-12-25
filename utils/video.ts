@@ -1,4 +1,4 @@
-export const generateVideoThumbnail = (videoFile: Blob) : Promise<string> => {
+export const generateVideoThumbnail = (videoFile: Blob): Promise<string> => {
   return new Promise((resolve, reject) => {
     const video = document.createElement("video");
     video.preload = "metadata";
@@ -36,31 +36,35 @@ export const generateVideoThumbnail = (videoFile: Blob) : Promise<string> => {
 
     video.onseeked = () => {
       try {
-        const canvas = document.createElement("canvas");
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-
-        if (!canvas.width || !canvas.height) {
+        if (!video.videoWidth || !video.videoHeight) {
           throw new Error("Video dimensions are unavailable");
         }
 
+        // ★ スマホの高解像度(1080p/4K)動画を最大幅480pxに縮小してメモリ負荷を激減させる
+        const maxWidth = 480;
+        const scale = Math.min(1, maxWidth / video.videoWidth);
+
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(video.videoWidth * scale);
+        canvas.height = Math.round(video.videoHeight * scale);
+
         const ctx = canvas.getContext("2d");
-        if(!ctx) {
+        if (!ctx) {
           throw new Error("Canvas context could not be created");
         }
 
         ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
 
-        const thumbnailUrl = canvas.toDataURL("image/jpeg", 0.8);
+        const thumbnailUrl = canvas.toDataURL("image/jpeg", 0.75);
 
         cleanup();
-        resolve(thumbnailUrl)
+        resolve(thumbnailUrl);
       } catch (error) {
         fail(error instanceof Error ? error : new Error("Thumbnail generation failed"));
       }
-    }
+    };
 
     video.onerror = () => fail(new Error("Video could not be loaded"));
     video.src = videoUrl;
-  })
-}
+  });
+};

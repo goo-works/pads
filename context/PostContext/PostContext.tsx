@@ -43,7 +43,7 @@ export function PostProvider( { children } : PostContextProps ) {
     let finalThumbnailUrl : string | null = null
 
     if(videoFile) {
-      videoDataUrl = await fileToBase(videoFile)
+       videoDataUrl = URL.createObjectURL(videoFile);
 
       if(thumbnailFile) {
         finalThumbnailUrl = await fileToBase(thumbnailFile)
