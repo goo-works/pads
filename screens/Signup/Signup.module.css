@@ -20,4 +20,9 @@
   font-weight: 500;
   cursor: pointer;
   text-decoration: underline;
+  transition: opacity 0.2s ease;
+}
+
+.alreadyMember button:hover {
+  opacity: 0.75;
 }

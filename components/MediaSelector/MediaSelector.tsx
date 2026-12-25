@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/screens/Post/Post.module.css";
+import styles from "@/components/MediaSelector/MediaSelector.module.css";
 
 type MediaSelectorProps = {
   previewThumbnailUrl: string | null;

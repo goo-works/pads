@@ -23,22 +23,18 @@
 }
 
 .headerSearch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
   background: transparent;
   border: none;
   outline: none;
   cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.cardWrapper {
-  display: flex;
-  flex-direction: column;
-  gap: var(--gap-03);
-  overflow-y: scroll;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 16px 0 104px;
-}
-
-.cardWrapper::-webkit-scrollbar {  
-  display: none; 
+.headerSearch:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
 }

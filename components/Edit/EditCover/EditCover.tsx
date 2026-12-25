@@ -14,7 +14,8 @@ export default function EditCover( { coverSrc, action } : EditCoverProps) {
 
     <label className={styles.coverEditTrigger}>
       <span className={styles.coverText}>
-        カバーを変更
+        カバーを変更 <br/>
+        推奨サイズ 380 × 120
       </span>
       <input
         type="file"

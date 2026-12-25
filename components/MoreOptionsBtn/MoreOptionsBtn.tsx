@@ -1,3 +1,5 @@
+"use client";
+
 import styles from "@/components/MoreOptionsBtn/MoreOptionsBtn.module.css";
 
 export type MenuListType = {
@@ -17,32 +19,28 @@ export default function MoreOptionsBtn({
   isMenu,
   setIsMenu,
 }: MoreOptionsBtnProps) {
+  if (!isMenu) return null;
+
   return (
     <>
-      {isMenu && (
-        <>
-          <div
-            className={styles.overlay}
-            onClick={() => setIsMenu(false)}
-          />
+      <div className={styles.overlay} onClick={() => setIsMenu(false)} />
 
-          <div className={styles.popupMenu}>
-            {menuList.map((menu) => (
-              <button
-                key={menu.id}
-                type="button"
-                className={`${styles.menuButton} ${styles.primaryButton} ${styles.borderBottom}`}
-                onClick={() => {
-                  menu.action();
-                  setIsMenu(false);
-                }}
-              >
-                {menu.text}
-              </button>
-            ))}
-          </div>
-        </>
-      )}
+      <div className={styles.popupMenu}>
+        {menuList.map((menu) => (
+          <button
+            key={menu.id}
+            type="button"
+            className={styles.menuButton}
+            onClick={() => {
+              menu.action();
+              setIsMenu(false);
+            }}
+          >
+            {menu.text}
+          </button>
+        ))}
+      </div>
     </>
   );
 }
+

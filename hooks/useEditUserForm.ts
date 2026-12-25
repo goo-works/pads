@@ -3,6 +3,7 @@ import { useScreen } from "@/context/ScreenContext/ScreenContext";
 import { useUser } from "@/context/UserContext/UserContext";
 import { useEffect, useState } from "react";
 
+export const MAX_NAME_LENGTH = 20;
 export const MAX_BIO_LENGTH = 150;
 export const MAX_USER_TAGS = 5;
 export const MAX_IMAGE_SIZE = 2 * 1024 * 1024;
@@ -85,12 +86,20 @@ export function useEditUserForm() {
     }
   };
 
+  const tagCount = tagsText.split(/\s+/).filter(Boolean).length;
+
   const handleTagsChange = (value: string) => {
     const nextTags = value.split(/\s+/).filter(Boolean);
     if (nextTags.length <= MAX_USER_TAGS) {
       setTagsText(value);
     }
   }
+
+  const handleNameChange = (value: string) => {
+    if (value.length <= MAX_NAME_LENGTH) {
+      setUserName(value);
+    }
+  };
 
   const handleSave = async () => {
 
@@ -137,10 +146,12 @@ export function useEditUserForm() {
     userName,
     selfIntroduction,
     tagsText,
+    tagCount,
     avatar,
     cover,
     isSaving,
     setUserName,
+    handleNameChange,
     handleBioChange,
     handleTagsChange,
     handleFileChange,

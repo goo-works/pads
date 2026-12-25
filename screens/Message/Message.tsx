@@ -1,34 +1,35 @@
 "use client";
-import { useMemo, useState } from 'react'
-import BottomNav from '@/components/BottomNav/BottomNav'
-import HeaderBg from '@/components/HeaderBg/HeaderBg'
-import PageHeader from '@/components/PageHeader/PageHeader'
-import Tab from '@/components/Tab/Tab'
-import styles from '@/screens/Message/Message.module.css'
-import SearchForm from '@/components/SearchForm/SearchForm'
-import SearchFormWrapper from '@/components/SearchFormWrapper/SearchFormWrapper'
-import ListItemCard from '@/components/ListItemCard/ListItemCard'
-import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper'
-import { useScreen } from '@/context/ScreenContext/ScreenContext'
+
+import { useMemo, useState } from "react";
+import BottomNav from "@/components/BottomNav/BottomNav";
+import HeaderBg from "@/components/HeaderBg/HeaderBg";
+import PageHeader from "@/components/PageHeader/PageHeader";
+import Tab from "@/components/Tab/Tab";
+import styles from "@/screens/Message/Message.module.css";
+import SearchForm from "@/components/SearchForm/SearchForm";
+import SearchFormWrapper from "@/components/SearchFormWrapper/SearchFormWrapper";
+import ListItemCard from "@/components/ListItemCard/ListItemCard";
+import ListFlexWrapper from "@/components/ListFlexWrapper/ListFlexWrapper";
+import { useScreen } from "@/context/ScreenContext/ScreenContext";
 import { getAvatarUrl } from "@/utils/avatar";
 
-  const tabArray = [
-    {
-      id: 1,
-      name: "すべて",
-      variant: "all"
-    },
-    {
-      id: 2,
-      name: "フォロー中",
-      variant: "follow"
-    },
-    {
-      id: 3,
-      name: "グループ",
-      variant: "group"
-    },
-  ] as const
+const tabArray = [
+  {
+    id: 1,
+    name: "すべて",
+    variant: "all",
+  },
+  {
+    id: 2,
+    name: "フォロー中",
+    variant: "follow",
+  },
+  {
+    id: 3,
+    name: "グループ",
+    variant: "group",
+  },
+] as const;
 
 const MessageArray = [
   {
@@ -93,30 +94,33 @@ const MessageArray = [
   },
 ];
 
-
-
 export default function Message() {
-
-  const [isActive, setIsActive] = useState<"all" | "follow" | "group">('all')
-  const { setScreen } = useScreen()
-  const [inputField, setInputField] = useState<string>("")
+  const [isActive, setIsActive] = useState<"all" | "follow" | "group">("all");
+  const { setScreen } = useScreen();
+  const [inputField, setInputField] = useState<string>("");
 
   const filterContents = useMemo(() => {
-    return MessageArray.filter((item) => 
-      item.text.toLowerCase().includes(inputField.toLowerCase())
-    )
-  }, [inputField])
+    const keyword = inputField.trim().toLowerCase();
+    return MessageArray.filter((item) => {
+      const matchTab = isActive === "all" || item.category === isActive;
+      const matchText =
+        item.text.toLowerCase().includes(keyword) ||
+        item.userName.toLowerCase().includes(keyword);
+      return matchTab && matchText;
+    });
+  }, [inputField, isActive]);
 
   return (
     <div className={styles.root}>
-
       <div className="wrapper">
+        <div className="inner">
+          <HeaderBg />
 
-        <div className='inner'>
-
-          <HeaderBg />  
-
-          <PageHeader title="メッセージ" variant="message" handleSubmit={() => setScreen("createMessage")} />
+          <PageHeader
+            title="メッセージ"
+            variant="message"
+            handleSubmit={() => setScreen("createMessage")}
+          />
 
           <SearchFormWrapper>
             <SearchForm
@@ -126,11 +130,14 @@ export default function Message() {
             />
           </SearchFormWrapper>
 
-          <Tab tabArray={tabArray} isActive={isActive} setIsActive={setIsActive} />
+          <Tab
+            tabArray={tabArray}
+            isActive={isActive}
+            setIsActive={setIsActive}
+          />
 
-            <ListFlexWrapper>
-              {filterContents.map((user) => {
-
+          <ListFlexWrapper>
+            {filterContents.map((user) => {
               const cardData = {
                 id: user.id,
                 createdAt: user.createdAt,
@@ -138,36 +145,27 @@ export default function Message() {
                 read: user.read,
                 variant: "comment" as const,
                 sender: {
-                  userId: user.userName, 
-                  userName: user.userName,  
+                  userId: user.userName,
+                  userName: user.userName,
                   avatarSrc: user.userAvatar,
                   email: "",
-                  plan: "Standard" as const, 
+                  plan: "Standard" as const,
                   followers: [],
                   following: [],
                   coverSrc: "",
                   selfIntroduction: "",
-                  tags: ""
+                  tags: "",
                 },
-                commentText: user.text
-              }
+                commentText: user.text,
+              };
 
-                return (
-                  <ListItemCard 
-                  key={user.id}
-                  mode='message' 
-                  data={cardData} />
-                )
-              })}
-            </ListFlexWrapper>
+              return <ListItemCard key={user.id} mode="message" data={cardData} />;
+            })}
+          </ListFlexWrapper>
 
           <BottomNav />
-          
         </div>
-
       </div>
-
-
     </div>
-  )
+  );
 }

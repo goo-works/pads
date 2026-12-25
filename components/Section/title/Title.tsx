@@ -1,17 +1,15 @@
-import styles from '@/components/Section/title/Title.module.css'
+import styles from "@/components/Section/title/Title.module.css";
 
 type TitleProps = {
-  title: string
-  subText?: string
-}
+  title: string;
+  subText?: string;
+};
 
-export default function Title( { title, subText } : TitleProps ) {
+export default function Title({ title, subText }: TitleProps) {
   return (
     <h2 className={styles.title}>
       {title}
-      {subText && (
-        subText
-      )}
+      {subText && <span>{subText}</span>}
     </h2>
-  )
+  );
 }

@@ -48,6 +48,7 @@ export default function Post() {
 
         <form
           id="post-form"
+          className={styles.form}
           onSubmit={(e) => {
             e.preventDefault();
             handleSubmit?.();

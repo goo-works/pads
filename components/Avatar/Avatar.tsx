@@ -1,43 +1,43 @@
-import styles from '@/components/Avatar/Avatar.module.css';
+import styles from "@/components/Avatar/Avatar.module.css";
 
-export const defaultIcon = '/assets/default/default-icon.png';
+export const defaultIcon = "/assets/default/default-icon.png";
+
+type AvatarSize = "small" | "medium" | "large";
 
 type AvatarProps = {
   src?: string | null;
-  sizeVariant: 'small' | 'medium' | 'large';
-  profileAvatar?: boolean
+  sizeVariant: AvatarSize;
+  profileAvatar?: boolean;
 };
 
-function Avatar({ src, sizeVariant, profileAvatar = false }: AvatarProps) {
+const sizeClassMap: Record<AvatarSize, string> = {
+  small: styles.small,
+  medium: styles.medium,
+  large: styles.large,
+};
 
-  const sizeContent = () => {
-  
-    switch (sizeVariant) {
-      case "small" :
-        return styles.small
-      case "medium" :
-        return styles.medium
-      case "large" :
-        return styles.large
-      default :
-        return styles.small
-    }
-  }
-
+export default function Avatar({
+  src,
+  sizeVariant,
+  profileAvatar = false,
+}: AvatarProps) {
   return (
-    <div 
-      className={`${styles.avatar} ${profileAvatar ? styles.profileAvatar : ""}  ${sizeContent()}`} 
+    <div
+      className={`${styles.avatar} ${
+        profileAvatar ? styles.profileAvatar : ""
+      } ${sizeClassMap[sizeVariant]}`}
     >
-    <img
-      src={src || defaultIcon}
-      alt="ユーザーアバター"
-      referrerPolicy="no-referrer"
-      onError={(e) => {
-        e.currentTarget.src = defaultIcon;
-      }}
-    />
+      <img
+        src={src || defaultIcon}
+        alt="ユーザーアバター"
+        referrerPolicy="no-referrer"
+        onError={(e) => {
+          if (!e.currentTarget.src.endsWith(defaultIcon)) {
+            e.currentTarget.src = defaultIcon;
+          }
+        }}
+      />
     </div>
   );
 }
 
-export default Avatar;

@@ -1,5 +1,5 @@
 .tab {
-  border-bottom: 1px solid var(--color-border-light);
+  border-bottom: 1px solid var(--color-border-medium);
   z-index: 2;
 }
 
@@ -14,14 +14,21 @@
   font-size: var(--fs-07);
   font-weight: 700;
   color: var(--color-text-muted);
-  padding: 10px;
-  border-bottom: 3px solid var(--color-bg-primary);
+  padding: 12px 8px 10px;
+  border-bottom: 3px solid transparent;
   cursor: pointer;
   min-width: 60px;
   text-align: center;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.tab ul li:hover {
+  color: var(--color-text-white);
 }
 
 .tab ul li.isActive {
   border-color: var(--color-bg-accent);
   color: var(--color-text-white);
 }
+

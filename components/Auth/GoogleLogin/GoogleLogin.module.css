@@ -1,0 +1,48 @@
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  margin: 8px 0;
+}
+
+.dividerLine {
+  flex-grow: 1;
+  border-top: 1px solid var(--color-border-white);
+}
+
+.dividerText {
+  flex-shrink: 0;
+  margin: 0 14px;
+  color: var(--color-text-white);
+  font-size: var(--fs-08);
+  letter-spacing: var(--ls-04);
+}
+
+.googleButton {
+  display: flex;
+  width: 100%;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border-medium);
+  background: var(--color-bg-white);
+  font-size: var(--fs-09);
+  font-weight: 500;
+  color: var(--color-text-dark);
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.googleButton:hover {
+  transform: scale(1.02);
+}
+
+.googleIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+

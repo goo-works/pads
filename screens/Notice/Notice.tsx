@@ -1,15 +1,16 @@
 "use client";
-import { useMemo, useState } from 'react'
-import BottomNav from '@/components/BottomNav/BottomNav'
-import HeaderBg from '@/components/HeaderBg/HeaderBg'
-import PageHeader from '@/components/PageHeader/PageHeader'
-import styles from '@/screens/Notice/Notice.module.css'
-import Tab from '@/components/Tab/Tab'
-import SearchForm from '@/components/SearchForm/SearchForm'
-import SearchFormWrapper from '@/components/SearchFormWrapper/SearchFormWrapper'
-import ListItemCard from '@/components/ListItemCard/ListItemCard'
-import type { ListItemData } from '@/components/ListItemCard/type'
-import ListFlexWrapper from '@/components/ListFlexWrapper/ListFlexWrapper'
+
+import { useMemo, useState } from "react";
+import BottomNav from "@/components/BottomNav/BottomNav";
+import HeaderBg from "@/components/HeaderBg/HeaderBg";
+import PageHeader from "@/components/PageHeader/PageHeader";
+import styles from "@/screens/Notice/Notice.module.css";
+import Tab from "@/components/Tab/Tab";
+import SearchForm from "@/components/SearchForm/SearchForm";
+import SearchFormWrapper from "@/components/SearchFormWrapper/SearchFormWrapper";
+import ListItemCard from "@/components/ListItemCard/ListItemCard";
+import type { ListItemData } from "@/components/ListItemCard/type";
+import ListFlexWrapper from "@/components/ListFlexWrapper/ListFlexWrapper";
 import { getAvatarUrl } from "@/utils/avatar";
 
 const tabArray = [
@@ -18,7 +19,7 @@ const tabArray = [
   { id: 3, name: "コメント", variant: "comment" },
   { id: 4, name: "フォロー", variant: "follow" },
   { id: 5, name: "システム", variant: "system" },
-] as const
+] as const;
 
 const NoticeArray = [
   {
@@ -104,38 +105,46 @@ const NoticeArray = [
 ];
 
 export default function Notice() {
-  const [isActive, setIsActive] = useState<"all" | "nice" | "comment" | "follow" | "system">('all');
+  const [isActive, setIsActive] = useState<
+    "all" | "nice" | "comment" | "follow" | "system"
+  >("all");
   const [inputField, setInputField] = useState<string>("");
 
   const displayContents = useMemo(() => {
     if (isActive === "all") return NoticeArray;
     return NoticeArray.filter((item) => item.variant === isActive);
-  }, [isActive])
+  }, [isActive]);
 
-  const keyword = inputField.trim().toLowerCase()
+  const keyword = inputField.trim().toLowerCase();
 
   const filterContents = useMemo(() => {
-    return displayContents.filter((item) => 
-      item.text.toLowerCase().includes(keyword) || item.userName.toLowerCase().includes(keyword)
-    )
-  }, [displayContents, inputField])
+    return displayContents.filter(
+      (item) =>
+        item.text.toLowerCase().includes(keyword) ||
+        item.userName.toLowerCase().includes(keyword)
+    );
+  }, [displayContents, keyword]);
 
   return (
     <div className={styles.root}>
       <div className="wrapper">
-        <div className='inner'>
+        <div className="inner">
           <HeaderBg />
-          <PageHeader title="通知" variant="notice" /> 
+          <PageHeader title="通知" variant="notice" />
 
           <SearchFormWrapper>
-            <SearchForm 
+            <SearchForm
               inputField={inputField}
               setInputField={setInputField}
               placeholder="テキストで検索する"
             />
           </SearchFormWrapper>
 
-          <Tab tabArray={tabArray} isActive={isActive} setIsActive={setIsActive} />
+          <Tab
+            tabArray={tabArray}
+            isActive={isActive}
+            setIsActive={setIsActive}
+          />
 
           <ListFlexWrapper>
             {filterContents.map((user) => {
@@ -154,8 +163,8 @@ export default function Notice() {
                   following: [],
                   coverSrc: "",
                   selfIntroduction: "",
-                  tags: ""
-                }
+                  tags: "",
+                },
               };
 
               const extraProperties = (() => {
@@ -163,26 +172,33 @@ export default function Notice() {
                   case "nice":
                     return { variant: "nice" as const };
                   case "comment":
-                    return { variant: "comment" as const, commentText: user.text };
+                    return {
+                      variant: "comment" as const,
+                      commentText: user.text,
+                    };
                   case "follow":
-                    return { variant: "follow" as const, isFollowing: false, onFollowToggle: () => {} };
+                    return {
+                      variant: "follow" as const,
+                      isFollowing: false,
+                      onFollowToggle: () => {},
+                    };
                   case "system":
-                    return { variant: "system" as const, text: user.text, sender: { userName: user.userName, avatarSrc: user.userAvatar } };
+                    return {
+                      variant: "system" as const,
+                      text: user.text,
+                      sender: {
+                        userName: user.userName,
+                        avatarSrc: user.userAvatar,
+                      },
+                    };
                   default:
                     return { variant: "system" as const, text: user.text };
                 }
               })();
 
-     
               const cardData = { ...baseCard, ...extraProperties } as ListItemData;
 
-              return (
-                <ListItemCard 
-                  key={user.id}
-                  mode='notice' 
-                  data={cardData}
-                />
-              );
+              return <ListItemCard key={user.id} mode="notice" data={cardData} />;
             })}
           </ListFlexWrapper>
 
@@ -190,5 +206,6 @@ export default function Notice() {
         </div>
       </div>
     </div>
-  )
+  );
 }
+

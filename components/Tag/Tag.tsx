@@ -1,15 +1,14 @@
-import styles from '@/components/Tag/Tag.module.css'
+import styles from "@/components/Tag/Tag.module.css";
 
 type TagProps = {
-  name: string
-}
+  name: string;
+};
 
-export default function Tag( { name } : TagProps ) {
+export default function Tag({ name }: TagProps) {
   return (
-    <>
     <span className={styles.tag}>
-      <span className={styles.sharp}>#</span>{name}
+      <span className={styles.sharp}>#</span>
+      {name}
     </span>
-    </>
-  )
+  );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/screens/Post/Post.module.css";
+import styles from "@/components/DescriptionField/DescriptionField.module.css";
 
 type DescriptionFieldProps = {
   value: string;
@@ -17,7 +17,7 @@ export default function DescriptionField({
 }: DescriptionFieldProps) {
   return (
     <div className={styles.section}>
-      <h2>クリップについて</h2>
+      <h2 className={styles.title}>クリップについて</h2>
 
       <div className={styles.textareaWrapper}>
         <textarea

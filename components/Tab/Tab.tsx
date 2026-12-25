@@ -1,21 +1,25 @@
-import type { TabItem } from '@/components/Tab/type'
-import styles from '@/components/Tab/Tab.module.css'
+import type { TabItem } from "@/components/Tab/type";
+import styles from "@/components/Tab/Tab.module.css";
 
 type TabProps<T extends string> = {
-  tabArray: readonly TabItem<T>[] 
-  isActive: T
-  setIsActive:  React.Dispatch<React.SetStateAction<T>>;
-}
+  tabArray: readonly TabItem<T>[];
+  isActive: T;
+  setIsActive: React.Dispatch<React.SetStateAction<T>>;
+};
 
-export default function Tab<T extends string>({ tabArray, isActive, setIsActive }: TabProps<T>) {
+export default function Tab<T extends string>({
+  tabArray,
+  isActive,
+  setIsActive,
+}: TabProps<T>) {
   return (
     <div className={styles.tab}>
       <ul>
-        {tabArray.map((tab, index) => (
-          <li 
-            key={tab.id} 
-            className={`${tab.variant === isActive ? styles.isActive : ""}`} 
-            style={{width: `${100 / tabArray.length}%`, textWrap: 'nowrap'}}
+        {tabArray.map((tab) => (
+          <li
+            key={tab.id}
+            className={tab.variant === isActive ? styles.isActive : ""}
+            style={{ width: `${100 / tabArray.length}%` }}
             onClick={() => setIsActive(tab.variant)}
           >
             {tab.name}
@@ -23,5 +27,6 @@ export default function Tab<T extends string>({ tabArray, isActive, setIsActive 
         ))}
       </ul>
     </div>
-  )
+  );
 }
+

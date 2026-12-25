@@ -1,52 +1,58 @@
-
 .header {
   position: relative;
   z-index: 1;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  min-height: 44px;
   flex-shrink: 0;
 }
 
 .header h1 {
+  margin: 0;
   color: var(--color-text-white);
   font-size: var(--fs-16);
   font-weight: 700;
 }
 
-.headerAction {
-  justify-self: end;
+.iconButton {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-white);
-  font-size: var(--fs-12);
-  cursor: pointer;
-}
-
-.header .iconButton {
+  padding: 6px;
   background: transparent;
   border: none;
   outline: none;
   cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.iconButton:hover {
+  opacity: 0.75;
+}
+
+.iconButton:active {
+  transform: scale(0.94);
 }
 
 .postButton {
-  justify-self: end;
-  min-width: 52px;
+  min-width: 64px;
   height: 32px;
   padding: 0 20px;
   border: 0;
   border-radius: 999px;
   background: var(--color-bg-accent);
   color: var(--color-text-white);
-  font-size: var(--fs-09);
+  font-size: var(--fs-08);
   font-weight: 700;
   cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
+.postButton:hover {
+  opacity: 0.85;
+}
+
+.postButton:active {
+  transform: scale(0.96);
+}

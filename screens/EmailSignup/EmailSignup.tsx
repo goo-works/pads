@@ -8,7 +8,7 @@ import BackButton from "@/components/BackButton/BackButton";
 import AuthError from "@/components/Auth/AuthError/AuthError";
 import PageHeader from "@/components/PageHeader/PageHeader";
 import EmailSignForm from "@/components/Auth/EmailSignupForm/EmailSignupForm";
-import Privacy from "../Privacy/Privacy";
+import Privacy from "@/screens/Privacy/Privacy";
 
 export default function EmailSignup() {
   const { setScreen } = useScreen();

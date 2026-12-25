@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import HeaderBg from "@/components/HeaderBg/HeaderBg";
 import PageHeader from "@/components/PageHeader/PageHeader";
 import BackButton from "@/components/BackButton/BackButton";
@@ -7,22 +8,18 @@ import Button from "@/components/Button/Button";
 import styles from "@/screens/Signup/Signup.module.css";
 import Privacy from "@/screens/Privacy/Privacy";
 import { useScreen } from "@/context/ScreenContext/ScreenContext";
-import { useEffect, useState } from "react";
 import AuthError from "@/components/Auth/AuthError/AuthError";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
 import { useAuth } from "@/context/AuthContext/AuthContext";
 
-
 export default function Signup() {
-
   const { setScreen } = useScreen();
   const { serverError, setServerError } = useAuth();
-
   const { isGoogleLoading, handleGoogleAuth } = useGoogleAuth(setServerError);
 
   useEffect(() => {
-    return ()  =>   setServerError(null);
-  },[setServerError])
+    return () => setServerError(null);
+  }, [setServerError]);
 
   return (
     <div className="wrapper">
@@ -30,7 +27,7 @@ export default function Signup() {
       <div className="inner">
         <BackButton onBack={() => setScreen("start")} />
 
-        {serverError && ( <AuthError message={serverError} />)}
+        {serverError && <AuthError message={serverError} />}
 
         <PageHeader title="以下から、新規登録" />
 
@@ -61,7 +58,6 @@ export default function Signup() {
         </div>
 
         <Privacy />
-
       </div>
     </div>
   );

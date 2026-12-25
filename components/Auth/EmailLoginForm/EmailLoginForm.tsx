@@ -1,17 +1,17 @@
 "use client";
 
-import styles from '@/components/Auth/EmailLoginForm/EmailLoginForm.module.css';
-import { useForm } from 'react-hook-form';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { auth } from '@/lib/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
-import { useScreen } from '@/context/ScreenContext/ScreenContext';
+import styles from "@/components/Auth/EmailLoginForm/EmailLoginForm.module.css";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { auth } from "@/lib/firebase";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import { useScreen } from "@/context/ScreenContext/ScreenContext";
 import { useGoogleAuth } from "@/hooks/useGoogleAuth";
-import FormInput from '@/components/Auth/FormInput/FormInput';
-import Button from '@/components/Button/Button';
-import { GoogleLogin } from '@/components/Auth/GoogleLogin/GoogleLogin';
-import { useAuth } from '@/context/AuthContext/AuthContext';
+import FormInput from "@/components/Auth/FormInput/FormInput";
+import Button from "@/components/Button/Button";
+import { GoogleLogin } from "@/components/Auth/GoogleLogin/GoogleLogin";
+import { useAuth } from "@/context/AuthContext/AuthContext";
 
 const formSchema = z.object({
   email: z
@@ -24,66 +24,59 @@ const formSchema = z.object({
     .max(20, { message: "20文字以下のパスワードにしてください" }),
 });
 
-type formValues = z.infer<typeof formSchema>;
+type FormValues = z.infer<typeof formSchema>;
 
 export default function EmailLoginForm() {
-
   const { setServerError } = useAuth();
-
   const { setScreen } = useScreen();
   const { isGoogleLoading, handleGoogleAuth } = useGoogleAuth(setServerError);
 
   const {
     register,
     handleSubmit,
-    watch,
     reset,
-    formState: { errors, isSubmitting }
-  } = useForm({
+    formState: { errors, isSubmitting },
+  } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     mode: "onBlur",
   });
 
   const inputFields: {
-    name: keyof formValues;
+    name: keyof FormValues;
     type: "text" | "email" | "password";
     placeholder: string;
-   }[] = [
+  }[] = [
     { name: "email", type: "email", placeholder: "メールアドレス" },
     { name: "password", type: "password", placeholder: "パスワード" },
   ];
 
-  const handleLoginSubmit = async (data: formValues) => {
+  const handleLoginSubmit = async (data: FormValues) => {
     setServerError(null);
 
     try {
-
-      await signInWithEmailAndPassword(auth, 
-        data.email,
-        data.password
-      );
+      await signInWithEmailAndPassword(auth, data.email, data.password);
 
       reset();
       setScreen("home");
-
-    } catch (error: any) {
-      if (error.code === "auth/email-already-in-use") {
+    } catch (error: unknown) {
+      const code = (error as { code?: string })?.code;
+      if (code === "auth/email-already-in-use") {
         setServerError("このメールアドレスは既に登録されています。");
-      } else if (error.code === "auth/invalid-credential") {
-        setServerError("メールアドレスまたは、パスワードが間違っています。")
+      } else if (code === "auth/invalid-credential") {
+        setServerError("メールアドレスまたは、パスワードが間違っています。");
       } else {
-        setServerError("ログイン処理中にエラーが発生しました。時間をおいて再度お試しください。");
+        setServerError(
+          "ログイン処理中にエラーが発生しました。時間をおいて再度お試しください。"
+        );
       }
     }
   };
 
-  const isLoading = isGoogleLoading || isSubmitting
-  
+  const isLoading = isGoogleLoading || isSubmitting;
+
   return (
     <div className={styles.container}>
-
       <form className={styles.form} onSubmit={handleSubmit(handleLoginSubmit)}>
-
         {inputFields.map((field) => (
           <FormInput
             key={field.name}
@@ -99,12 +92,13 @@ export default function EmailLoginForm() {
           variant="login"
           size="large"
           disabled={isLoading}
-        >{isSubmitting ? "ログイン中..." : "ログイン"}</Button>
+        >
+          {isSubmitting ? "ログイン中..." : "ログイン"}
+        </Button>
 
         <GoogleLogin googleLogin={handleGoogleAuth} />
-
-
       </form>
     </div>
   );
 }
+

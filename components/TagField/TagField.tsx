@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "@/screens/Post/Post.module.css";
+import styles from "@/components/TagField/TagField.module.css";
 
 type TagFieldProps = {
   value: string;
@@ -19,7 +19,7 @@ export default function TagField({
 }: TagFieldProps) {
   return (
     <div className={styles.section}>
-      <h2>
+      <h2 className={styles.title}>
         タグ<span>(半角スペース区切り)</span>
       </h2>
 

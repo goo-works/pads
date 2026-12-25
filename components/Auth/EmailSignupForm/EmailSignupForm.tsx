@@ -1,14 +1,15 @@
 "use client";
-import { useForm } from 'react-hook-form';
-import { useScreen } from '@/context/ScreenContext/ScreenContext';
-import { z } from 'zod';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { auth } from '@/lib/firebase';
-import { createUserWithEmailAndPassword } from 'firebase/auth';
-import FormInput from '@/components/Auth/FormInput/FormInput';
-import Button from '@/components/Button/Button';
-import styles from '@/components/Auth/EmailLoginForm/EmailLoginForm.module.css';
-import { useAuth } from '@/context/AuthContext/AuthContext';
+
+import { useForm } from "react-hook-form";
+import { useScreen } from "@/context/ScreenContext/ScreenContext";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { auth } from "@/lib/firebase";
+import { createUserWithEmailAndPassword } from "firebase/auth";
+import FormInput from "@/components/Auth/FormInput/FormInput";
+import Button from "@/components/Button/Button";
+import styles from "@/components/Auth/EmailLoginForm/EmailLoginForm.module.css";
+import { useAuth } from "@/context/AuthContext/AuthContext";
 
 const formSchema = z
   .object({
@@ -27,7 +28,6 @@ const formSchema = z
 
 type FormValues = z.infer<typeof formSchema>;
 
-
 export default function EmailSignForm() {
   const { setScreen } = useScreen();
   const { setServerError } = useAuth();
@@ -42,7 +42,7 @@ export default function EmailSignForm() {
     mode: "onBlur",
   });
 
- const inputFields: {
+  const inputFields: {
     name: keyof FormValues;
     type: "text" | "email" | "password";
     placeholder: string;
@@ -60,46 +60,43 @@ export default function EmailSignForm() {
     setServerError(null);
 
     try {
-      await createUserWithEmailAndPassword(auth, 
-      data.email, 
-      data.password);
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
 
       reset();
       setScreen("home");
-    } catch (error: any) {
-      if (error.code === "auth/email-already-in-use") {
+    } catch (error: unknown) {
+      const code = (error as { code?: string })?.code;
+      if (code === "auth/email-already-in-use") {
         setServerError("このメールアドレスは既に登録されています。");
       } else {
-        setServerError("登録処理中にエラーが発生しました。時間をおいて再度お試しください。");
+        setServerError(
+          "登録処理中にエラーが発生しました。時間をおいて再度お試しください。"
+        );
       }
     }
   };
 
   return (
-    <>
+    <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
+      {inputFields.map((field) => (
+        <FormInput
+          key={field.name}
+          type={field.type}
+          placeholder={field.placeholder}
+          error={errors[field.name]?.message}
+          {...register(field.name)}
+        />
+      ))}
 
-      <form className={styles.form} onSubmit={handleSubmit(onSubmit)}>
-        {inputFields.map((field) => (
-          <FormInput
-            key={field.name}
-            type={field.type}
-            placeholder={field.placeholder}
-            error={errors[field.name]?.message}
-            {...register(field.name)}
-          />
-        ))}
-
-        <Button
-          type="submit"
-          variant="default"
-          size="large"
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "登録中..." : "登録"}
-        </Button>
-
-    
-      </form>
-    </>
+      <Button
+        type="submit"
+        variant="default"
+        size="large"
+        disabled={isSubmitting}
+      >
+        {isSubmitting ? "登録中..." : "登録"}
+      </Button>
+    </form>
   );
 }
+

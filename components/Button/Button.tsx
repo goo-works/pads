@@ -1,49 +1,39 @@
-import type { ButtonVariant } from '@/components/Button/types'
-import styles from '@/components/Button/Button.module.css'
-import type { Screen } from '@/context/ScreenContext/types'
-import { useScreen } from '@/context/ScreenContext/ScreenContext'
-import type { ComponentPropsWithoutRef } from 'react'
+"use client";
 
-type ButtonProps = ComponentPropsWithoutRef<'button'> & {
-  variant: ButtonVariant
-  size?: 'large'
-  screen?: Screen,
-  children: React.ReactNode
-}
+import type { ButtonVariant } from "@/components/Button/types";
+import styles from "@/components/Button/Button.module.css";
+import type { Screen } from "@/context/ScreenContext/types";
+import { useScreen } from "@/context/ScreenContext/ScreenContext";
+import type { ComponentPropsWithoutRef } from "react";
 
-export default function Button( { 
-  variant, 
-  size, 
-  screen, 
-  children, 
-  onClick, 
+type ButtonProps = ComponentPropsWithoutRef<"button"> & {
+  variant: ButtonVariant;
+  size?: "large";
+  screen?: Screen;
+  children: React.ReactNode;
+};
+
+export default function Button({
+  variant,
+  size,
+  screen,
+  children,
+  className,
+  onClick,
   disabled,
   type = "button",
-  ...props } : ButtonProps ) {
+  ...props
+}: ButtonProps) {
+  const { setScreen } = useScreen();
 
-  const { setScreen } = useScreen()
-
-  const classContent = () => {
-
-    const s = styles
-    switch (variant) {
-      case 'login':
-        return s.login
-      case 'guest':
-        return s.guest
-      case 'googleSignup':
-        return s.googleSignup
-      case 'emailSignup':
-        return s.emailSignup
-      case 'cancel':
-        return s.cancel
-      case 'default':
-        return ""
-      default: 
-      return ""
-    }
-
-  }
+  const variantClassMap: Record<ButtonVariant, string> = {
+    login: styles.login,
+    guest: styles.guest,
+    googleSignup: styles.googleSignup,
+    emailSignup: styles.emailSignup,
+    cancel: styles.cancel,
+    default: "",
+  };
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
     if (screen) {
@@ -54,16 +44,19 @@ export default function Button( {
     }
   };
 
-
   return (
-    <button 
-    type={type}
-    style={{ width: size === 'large' ? '100%' : '' }}
-    className={`${classContent()} ${styles.button}`} 
-    onClick={handleClick}
-    disabled={disabled}
-    {...props}
-    >{children}</button>
-  )
-
+    <button
+      type={type}
+      className={`${styles.button} ${variantClassMap[variant]} ${
+        size === "large" ? styles.large : ""
+      } ${className ?? ""}`}
+      onClick={handleClick}
+      disabled={disabled}
+      {...props}
+    >
+      {children}
+    </button>
+  );
 }
+
+
