@@ -14,6 +14,7 @@ const formatDuration = (seconds: number): string => {
 };
 
 export function useVideoCard(post: PostInfo) {
+  const { setIsAuthModalOpen } = useAuth();
   const { draftPosts, toggleLikePost, deletePost, toDraftPost, toPublishPost } = usePost();
   const { currentUser, users } = useUser();
   const { user: authUser } = useAuth();
@@ -85,11 +86,15 @@ export function useVideoCard(post: PostInfo) {
   },[post.postId, post.thumbnailUrl, post.videoUrl]);
 
   const handleToggleLike = () => {
-    if (!activeUserId) return;
+    if (!activeUserId) {
+      setIsAuthModalOpen(true);
+      return false;
+    }
     toggleLikePost(post.postId, activeUserId);
   };
 
   const handleDelete = () => {
+    if (!activeUserId) return
     if (activeUserId === post.userId) {
       deletePost(post.userId, post.postId);
       setIsMenu(false);
@@ -117,7 +122,7 @@ export function useVideoCard(post: PostInfo) {
     { id: 2, text: "削除する", action: handleDelete },
   ];
 
-   const isMyPost = Boolean(activeUserId && activeUserId === post.userId);
+  const isMyPost = Boolean(activeUserId && activeUserId === post.userId);
 
   return {
     authorName,

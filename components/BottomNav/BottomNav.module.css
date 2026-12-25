@@ -15,6 +15,12 @@
   z-index: 900;
 }
 
+@media screen and (max-width: 768px) {
+  .bottomNav {
+    bottom: calc(34px + env(safe-area-inset-bottom));
+  }
+}
+
 .bottomNav ul {
   display: flex;
   align-items: center;

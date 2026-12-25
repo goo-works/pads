@@ -8,6 +8,8 @@ import Avatar from "@/components/Avatar/Avatar";
 import Tag from "@/components/Tag/Tag";
 import TagFlexWrapper from "@/components/TagFlexWrapper/TagFlexWrapper";
 import { useVideoCard } from "@/hooks/useVideoCard";
+import { useAuth } from "@/context/AuthContext/AuthContext";
+import { useUser } from "@/context/UserContext/UserContext";
 
 type VideoCardProps = {
   post: PostInfo;
@@ -17,6 +19,11 @@ type VideoCardProps = {
 const MAX_MORE_TEXT = 20;
 
 export default function VideoCard({ post, onOpenComment }: VideoCardProps) {
+  const { currentUser, users } = useUser();
+  const { user: authUser, setIsAuthModalOpen } = useAuth();
+
+  const activeUserId = currentUser?.userId || authUser?.userId;
+
   const {
     authorName,
     authorAvatar,
@@ -34,6 +41,14 @@ export default function VideoCard({ post, onOpenComment }: VideoCardProps) {
     setIsPlaying,
     handleToggleLike,
   } = useVideoCard(post);
+
+  const handleComment = () => {
+    if(!activeUserId) {
+      setIsAuthModalOpen(true);
+      return false
+    }
+    onOpenComment()
+  }
 
   return (
     <div className={styles.videoCardContainer}>
@@ -101,7 +116,7 @@ export default function VideoCard({ post, onOpenComment }: VideoCardProps) {
             <button
               type="button"
               className={styles.actionItem}
-              onClick={onOpenComment}
+              onClick={handleComment}
             >
               <Icon type="comment" />
               <span>{post.comments?.length || 0}</span>
