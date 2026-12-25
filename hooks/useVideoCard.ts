@@ -14,7 +14,7 @@ const formatDuration = (seconds: number): string => {
 };
 
 export function useVideoCard(post: PostInfo) {
-  const { toggleLikePost, deletePost, toDraftPost } = usePost();
+  const { draftPosts, toggleLikePost, deletePost, toDraftPost, toPublishPost } = usePost();
   const { currentUser, users } = useUser();
   const { user: authUser } = useAuth();
 
@@ -37,6 +37,8 @@ export function useVideoCard(post: PostInfo) {
 
   const videoUrl = post.videoUrl ?? null;
   const isLikedByMe = activeUserId ? (post.likedUsers?.includes(activeUserId) ?? false) : false;
+
+  const isDraft = draftPosts.some((d) => d.postId === post.postId);
 
   useEffect(() => {
 
@@ -98,8 +100,17 @@ export function useVideoCard(post: PostInfo) {
     }
   }
 
+  const handlePublish = () => {
+    if (activeUserId === post.userId) {
+      toPublishPost(post.userId, post.postId);
+      setIsMenu(false);
+    }
+  }
+
   const menuList = [
-    { id: 1, text: "下書き", action: handleToDraft },
+    isDraft ?
+    { id: 1, text: "公開する", action: handlePublish }
+    : { id: 1, text: "下書き", action: handleToDraft },
     { id: 2, text: "削除する", action: handleDelete },
   ];
 

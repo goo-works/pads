@@ -12,4 +12,5 @@
   font-weight: 500;
   background-color: var(--color-bg-error);
   color: var(--color-text-dark);
+  z-index: 20000;
 }

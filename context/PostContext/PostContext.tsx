@@ -15,6 +15,7 @@ type PostContextType = {
   deleteComment: (commentId: string) => void
   deletePost: (userId: string, postId: string) => void
   toDraftPost: (userId: string, postId: string) => void
+  toPublishPost: (userId: string, postId: string) => void
 }
 
 export const PostContext = createContext<PostContextType | null>(null)
@@ -75,14 +76,21 @@ export function PostProvider( { children } : PostContextProps ) {
   }
 
   const deletePost = (userId: string, postId: string) => {
-    if(!userId || !postId) return;
+    if (!userId || !postId) return;
 
     setPosts((prev) => {
       const update = prev.filter((post) => !(post.postId === postId && post.userId === userId));
-      savePost(update)
-      return update
-    })
-  }
+      savePost(update);
+      return update;
+    });
+
+    setDraftPosts((prev) => {
+      const update = prev.filter((post) => !(post.postId === postId && post.userId === userId));
+      saveDraftPost(update); 
+      return update;
+    });
+  };
+
 
   const toDraftPost = (userId: string, postId: string) => {
     if(!userId || !postId) return
@@ -95,16 +103,39 @@ export function PostProvider( { children } : PostContextProps ) {
       const update = prev.filter((post) => post.postId !== postId)
       savePost(update)
       return update
-    })
+    });
 
     setDraftPosts((prev) => {
       const  update = [...prev, targetPost]
       saveDraftPost(update)
       return update
-    })
+    });
 
 
   }
+
+  const toPublishPost = (userId: string, postId: string) => {
+    if (!userId || !postId) return;
+
+    const targetPost = draftPosts.find((post) => post.postId === postId);
+
+    if (!targetPost || targetPost.userId !== userId) return;
+
+    setDraftPosts((prev) => {
+      const update = prev.filter((post) => post.postId !== postId);
+      saveDraftPost(update);
+      return update;
+    });
+
+    setPosts((prev) => {
+      const update = [targetPost, ...prev];
+      savePost(update);
+      return update;
+    });
+  };
+
+
+
 
   const addComment = async (postId: string, content: string, userId: string, userName: string) => {
     await new Promise((resolve) => setTimeout(resolve, 1000))
@@ -189,7 +220,8 @@ export function PostProvider( { children } : PostContextProps ) {
       addComment,
       deletePost,
       toDraftPost,
-      deleteComment
+      deleteComment,
+      toPublishPost
     }}
     >
     {children}

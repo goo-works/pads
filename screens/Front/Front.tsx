@@ -1,8 +1,10 @@
 import Button from '@/components/Button/Button';
+import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 import styles from '@/screens/Front/Front.module.css';
 
 export default function Front() {
   return ( 
+
     <div className={styles.root}>
 
       <div className={`${styles.bg} unselectable`}>

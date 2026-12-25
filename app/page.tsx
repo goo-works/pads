@@ -17,12 +17,14 @@ import EditUser from '@/screens/EditUser/EditUser';
 import CreateMessage from '@/screens/CreateMessage/CreateMessage';
 import { useAuth } from '@/context/AuthContext/AuthContext';
 import EmailSignup from '@/screens/EmailSignup/EmailSignup';
+import LoadingScreen from '@/components/LoadingScreen/LoadingScreen';
 
 export default function App() {
   const { screen, setScreen } = useScreen();
   const { logout } = useAuth();
   
   const [isMounted, setIsMounted] = useState(false);
+  const [isBooting, setIsBooting] = useState(true);
 
   useEffect(() => {
     setIsMounted(true);
@@ -50,18 +52,27 @@ export default function App() {
         </>
       )}
 
-      {screen === "start" && <Front />}
-      {screen === "select" && <Signup />}
-      {screen === "emailSignup" && <EmailSignup />}
-      {screen === "login" && <Login />}
-      {screen === "home" && <Home />}
-      {screen === "post" && <Post />}
-      {screen === "message" && <Message />}
-      {screen === "notice" && <Notice />}
-      {screen === "editUser" && <EditUser />}
-      {screen === "user" && <User />}
-      {screen === "search" && <Search />}
-      {screen === "createMessage" && <CreateMessage />}
+      {isBooting && (
+        <LoadingScreen
+          label="LOADING ASSETS..."
+          duration={1400}
+          onComplete={() => setIsBooting(false)}
+        />
+      )}
+
+        {screen === "start" && <Front />}
+        {screen === "select" && <Signup />}
+        {screen === "emailSignup" && <EmailSignup />}
+        {screen === "login" && <Login />}
+        {screen === "home" && <Home />}
+        {screen === "post" && <Post />}
+        {screen === "message" && <Message />}
+        {screen === "notice" && <Notice />}
+        {screen === "editUser" && <EditUser />}
+        {screen === "user" && <User />}
+        {screen === "search" && <Search />}
+        {screen === "createMessage" && <CreateMessage />}
+
     </div>
   );
 }

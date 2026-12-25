@@ -46,8 +46,8 @@ export function usePostForm() {
 
       if(!customThumbnail) {
         setPreviewThumbnailUrl(null);
-        return
       }
+      return
     }
 
     setVideoFile(file);
@@ -102,7 +102,7 @@ export function usePostForm() {
         customThumbnail
       )
 
-
+      await new Promise((resolve) => setTimeout(resolve, 1400));
       setTags('');
       setVideoFile(null);
       setDescription('');

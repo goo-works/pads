@@ -7,23 +7,36 @@ import HeaderBg from "@/components/HeaderBg/HeaderBg";
 import MediaSelector from "@/components/MediaSelector/MediaSelector";
 import DescriptionField from "@/components/DescriptionField/DescriptionField";
 import TagField from "@/components/TagField/TagField";
+import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { usePostForm } from "@/hooks/usePostForm";
 import { useAuth } from "@/context/AuthContext/AuthContext";
 import AuthError from "@/components/Auth/AuthError/AuthError";
-import { MAX_DESC_LENGTH, MAX_TAGS_LENGTH  } from "@/hooks/usePostForm"
+import { MAX_DESC_LENGTH, MAX_TAGS_LENGTH } from "@/hooks/usePostForm";
 
 export default function Post() {
-
   const { serverError } = useAuth();
-  const { previewThumbnailUrl, description, loading, tags, tagCount, handleSubmit, handleThumbnailSelect, handleVideoSelect, setDescription, handleTagsChange  } = usePostForm();
+  const {
+    previewThumbnailUrl,
+    description,
+    loading,
+    tags,
+    tagCount,
+    handleSubmit,
+    handleThumbnailSelect,
+    handleVideoSelect,
+    setDescription,
+    handleTagsChange,
+  } = usePostForm();
 
   return (
     <div className={styles.root}>
-      <div className="inner">
+      {/* 投稿送信中だけ全画面ローディングを演出 */}
+      {loading && (
+        <LoadingScreen label="UPLOADING CLIP..." duration={1200} />
+      )}
 
-        {serverError && (
-          <AuthError message={serverError} />
-        )}
+      <div className="inner">
+        {serverError && <AuthError message={serverError} />}
 
         <HeaderBg />
 
@@ -40,7 +53,6 @@ export default function Post() {
             handleSubmit?.();
           }}
         >
-          {/* ① サムネイル・動画の選択エリア */}
           <MediaSelector
             previewThumbnailUrl={previewThumbnailUrl}
             loading={loading}
@@ -48,7 +60,6 @@ export default function Post() {
             onVideoSelect={handleVideoSelect}
           />
 
-          {/* ② クリップ説明文（文字数カウント付き） */}
           <DescriptionField
             value={description}
             maxLength={MAX_DESC_LENGTH}
@@ -70,5 +81,4 @@ export default function Post() {
       </div>
     </div>
   );
-
 }
